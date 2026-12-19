@@ -1,0 +1,46 @@
+# Builds the site and publishes it to GitHub Pages.
+# This file works as-is when Website/ is the root of its own repository.
+# Repo settings: Pages > Source = GitHub Actions. Variables: VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY,
+# and SITE_BASE = "/" if you use a custom domain (otherwise it defaults to "/<repo name>/").
+name: Deploy site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *' # rebuild every hour so new videos show up on their own
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/cache@v4 # the last good copy of the videos, for when YouTube does not answer
+        with:
+          path: public/data
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_BASE: ${{ vars.SITE_BASE || format('/{0}/', github.event.repository.name) }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4

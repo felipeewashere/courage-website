@@ -1,0 +1,4547 @@
+{
+  "game": "CYBERPSYCHOSIS",
+  "tabs": [
+    {
+      "name": "Credits",
+      "icon": "Sparkles",
+      "pages": [
+        {
+          "name": "Home",
+          "left": [
+            {
+              "title": "Welcome",
+              "icon": "Hand",
+              "items": [
+                {
+                  "t": "label",
+                  "text": "Welcome back, Player"
+                },
+                {
+                  "t": "label",
+                  "text": "Discord: Not linked"
+                },
+                {
+                  "t": "label",
+                  "text": "Executor: Mock"
+                },
+                {
+                  "t": "label",
+                  "text": "Game: CYBERPSYCHOSIS"
+                },
+                {
+                  "t": "label",
+                  "text": "Game Version: 0"
+                },
+                {
+                  "t": "label",
+                  "text": "Build ID __BUILD_ID__"
+                }
+              ]
+            },
+            {
+              "title": "Information",
+              "icon": "Link2",
+              "items": [
+                {
+                  "t": "button",
+                  "label": "Discord"
+                },
+                {
+                  "t": "button",
+                  "label": "Youtube"
+                },
+                {
+                  "t": "button",
+                  "label": "Script Page"
+                }
+              ]
+            }
+          ],
+          "right": [
+            {
+              "title": "Status",
+              "icon": "Activity",
+              "items": [
+                {
+                  "t": "label",
+                  "text": "Session: 0m 00s"
+                },
+                {
+                  "t": "label",
+                  "text": "FPS: -"
+                },
+                {
+                  "t": "label",
+                  "text": "Ping: -"
+                },
+                {
+                  "t": "label",
+                  "text": "Players: -"
+                }
+              ]
+            },
+            {
+              "title": "Changelogs",
+              "icon": "NotebookTabs",
+              "items": [
+                {
+                  "t": "label",
+                  "text": "+ Added CYBERPSYCHOSIS support"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Improved farm: smarter, safer, handles every job type"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Silent Aim on players, shoulder mounts and the Arm Cannon"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Cyberware Loadout per body slot and Ability Farm (Sandevistan safe)"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Auto Suppressant, Auto Come To, Auto Skills (Rush, Burst, perks, chrome)"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Auto Insurance, Auto Black Market, Born Trait Spin, Job Priority"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Full Auto and Gunners First target priority"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Fly, speed and jump boosts"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Anti void, no clip and anti AFK"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Freecam, third person and FOV"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Fullbright, no fog and X-ray"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Player ESP with boxes and health"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Performance mode and FPS cap"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Moderator alerts with sound"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Spectate and server hop"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Themes and saved configs"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Live ping and FPS display"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Automation",
+      "icon": "Bot",
+      "pages": [
+        {
+          "name": "Main",
+          "left": [
+            {
+              "title": "Auto Start",
+              "icon": "Play",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoStart",
+                  "label": "Auto Start",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_AutoStart",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "cp_CrewMode",
+                      "label": "Crew",
+                      "values": [
+                        "My Crew",
+                        "New Crew",
+                        "Quick Join",
+                        "Crew Code"
+                      ],
+                      "def": "My Crew"
+                    },
+                    {
+                      "t": "input",
+                      "id": "cp_CrewCode",
+                      "label": "Crew Code",
+                      "def": "",
+                      "ph": "6 letters / numbers"
+                    },
+                    {
+                      "t": "input",
+                      "id": "cp_CrewName",
+                      "label": "New Crew Name",
+                      "def": "",
+                      "ph": "empty = picks one"
+                    },
+                    {
+                      "t": "input",
+                      "id": "cp_CharName",
+                      "label": "Character Name",
+                      "def": "",
+                      "ph": "empty = your name"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_Origin",
+                      "label": "Origin",
+                      "values": [
+                        "StreetKid",
+                        "Nomad",
+                        "Enforcer",
+                        "Corpo",
+                        "Techie",
+                        "Runner",
+                        "Ghost"
+                      ],
+                      "def": "StreetKid"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_Role",
+                      "label": "Role",
+                      "values": [
+                        "Netrunner",
+                        "Techie",
+                        "Medic",
+                        "Enforcer",
+                        "Ghost",
+                        "Solo"
+                      ],
+                      "def": "Solo"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_Goal",
+                      "label": "Goal",
+                      "values": [
+                        "Rich",
+                        "Famous",
+                        "Augmented",
+                        "Protect",
+                        "Corp",
+                        "Find",
+                        "Past",
+                        "Retire"
+                      ],
+                      "def": "Rich"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_StartLetGo",
+                      "label": "Let Go In Cyber Heaven",
+                      "def": false
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Job",
+              "icon": "ClipboardList",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoJob",
+                  "label": "Auto Job",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_AutoJob",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "cp_JobPick",
+                      "label": "Pick",
+                      "values": [
+                        "Highest Reward",
+                        "Easiest",
+                        "Hardest",
+                        "Custom",
+                        "Ready Only"
+                      ],
+                      "def": "Easiest"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_JobKinds",
+                      "label": "Jobs",
+                      "values": [
+                        "Arasaka: Dead Signal",
+                        "Assassination",
+                        "Black Veil",
+                        "Blackout",
+                        "Bounty",
+                        "Ceasefire",
+                        "Cold Feet",
+                        "Convoy",
+                        "Data Theft",
+                        "Dead Drop",
+                        "Dead Grid",
+                        "Dead Man",
+                        "Deep Storage",
+                        "Discover: Blackwall",
+                        "Documentary",
+                        "Double Booking",
+                        "Enter: Blackwall",
+                        "Extraction",
+                        "Extreme: Lockdown",
+                        "Extreme: Maine",
+                        "Extreme: The Archive",
+                        "Extreme: The Vents",
+                        "Extreme: Weak Kingsley",
+                        "Fight Night",
+                        "Going Once",
+                        "Heist",
+                        "Initiation",
+                        "Interception",
+                        "Last Gang Standing",
+                        "Lieutenants",
+                        "Lights Out",
+                        "Looters Night",
+                        "Medevac",
+                        "Netrun",
+                        "Open Season",
+                        "Operation: Fallen Emperor",
+                        "Repo",
+                        "Rescue",
+                        "Road Run",
+                        "Rumble",
+                        "Sabotage",
+                        "Shakedown",
+                        "Silent",
+                        "Smuggler's Run",
+                        "Suppressants",
+                        "Surgery",
+                        "Survival",
+                        "The Broken Cyberpsycho",
+                        "The Curator",
+                        "The Replacement",
+                        "Turf War",
+                        "Uplink",
+                        "Warden"
+                      ],
+                      "multi": true,
+                      "def": []
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_JobBlacklist",
+                      "label": "Blacklist",
+                      "values": [
+                        "Arasaka: Dead Signal",
+                        "Assassination",
+                        "Black Veil",
+                        "Blackout",
+                        "Bounty",
+                        "Ceasefire",
+                        "Cold Feet",
+                        "Convoy",
+                        "Data Theft",
+                        "Dead Drop",
+                        "Dead Grid",
+                        "Dead Man",
+                        "Deep Storage",
+                        "Discover: Blackwall",
+                        "Documentary",
+                        "Double Booking",
+                        "Enter: Blackwall",
+                        "Extraction",
+                        "Extreme: Lockdown",
+                        "Extreme: Maine",
+                        "Extreme: The Archive",
+                        "Extreme: The Vents",
+                        "Extreme: Weak Kingsley",
+                        "Fight Night",
+                        "Going Once",
+                        "Heist",
+                        "Initiation",
+                        "Interception",
+                        "Last Gang Standing",
+                        "Lieutenants",
+                        "Lights Out",
+                        "Looters Night",
+                        "Medevac",
+                        "Netrun",
+                        "Open Season",
+                        "Operation: Fallen Emperor",
+                        "Repo",
+                        "Rescue",
+                        "Road Run",
+                        "Rumble",
+                        "Sabotage",
+                        "Shakedown",
+                        "Silent",
+                        "Smuggler's Run",
+                        "Suppressants",
+                        "Surgery",
+                        "Survival",
+                        "The Broken Cyberpsycho",
+                        "The Curator",
+                        "The Replacement",
+                        "Turf War",
+                        "Uplink",
+                        "Warden"
+                      ],
+                      "multi": true,
+                      "def": []
+                    },
+                    {
+                      "t": "dep",
+                      "on": "cp_JobPick",
+                      "equals": "Custom",
+                      "items": [
+                        {
+                          "t": "dropdown",
+                          "id": "cp_JobDifficulty",
+                          "label": "Difficulty",
+                          "values": [
+                            "Easy",
+                            "Normal",
+                            "Hard",
+                            "Extreme",
+                            "Lethal",
+                            "Unknown"
+                          ],
+                          "multi": true,
+                          "def": []
+                        }
+                      ]
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_JobHeat",
+                      "label": "Heat",
+                      "values": [
+                        "Hard Hitters I (+5%)",
+                        "Hard Hitters II (+10%)",
+                        "Blind Run (+12%)",
+                        "Volatile (+15%)",
+                        "Hostile Net (+15%)",
+                        "Psycho Season (+15%)",
+                        "Hunted (+22%)",
+                        "MaxTac Clock (+25%)",
+                        "No Second Chances (+30%)",
+                        "Hard Hitters III (+30%)"
+                      ],
+                      "multi": true,
+                      "def": []
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_JobChallenges",
+                      "label": "Crew Challenges",
+                      "values": [
+                        "Loaded in game"
+                      ],
+                      "multi": true,
+                      "def": []
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_JobHireMerc",
+                      "label": "Hire Merc",
+                      "def": false
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_JobExtreme",
+                      "label": "Extreme Jobs First",
+                      "def": false
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_JobRejoinExtreme",
+                      "label": "Rejoin For Jobs",
+                      "def": false
+                    },
+                    {
+                      "t": "slider",
+                      "id": "cp_JobRejoinAfter",
+                      "label": "Jobs Between Rejoins",
+                      "min": 0,
+                      "max": 10,
+                      "def": 0
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_JobRaid",
+                      "label": "Defend Home Invasions",
+                      "def": true
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_JobReroll",
+                      "label": "Reroll Unwanted Jobs",
+                      "def": false
+                    },
+                    {
+                      "t": "dep",
+                      "on": "cp_JobReroll",
+                      "items": [
+                        {
+                          "t": "slider",
+                          "id": "cp_JobRerollCost",
+                          "label": "Max Cost",
+                          "min": 0,
+                          "max": 50000,
+                          "def": 15000
+                        }
+                      ]
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_JobIntercepts",
+                      "label": "Intercepts",
+                      "def": false
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_AutoReady",
+                      "label": "Ready Up",
+                      "def": true
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Mission",
+              "tabs": [
+                {
+                  "name": "Auto",
+                  "items": [
+                    {
+                      "t": "toggle",
+                      "id": "cp_AutoObjectives",
+                      "label": "Auto Mission",
+                      "def": false
+                    },
+                    {
+                      "t": "label",
+                      "text": "Idle"
+                    }
+                  ]
+                },
+                {
+                  "name": "Settings",
+                  "items": [
+                    {
+                      "t": "slider",
+                      "id": "cp_RetreatHp",
+                      "label": "Abort Below HP",
+                      "min": 0,
+                      "max": 80,
+                      "def": 30,
+                      "suffix": "%"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_AbortAfterTrauma",
+                      "label": "Abort After Trauma Revive",
+                      "def": false
+                    },
+                    {
+                      "t": "slider",
+                      "id": "cp_StuckTimeout",
+                      "label": "Stuck Timeout",
+                      "min": 0,
+                      "max": 600,
+                      "def": 180,
+                      "suffix": "s"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_AutoDefenses",
+                      "label": "Buy Defenses",
+                      "def": true
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_AutoContract",
+                      "label": "Auto Contract",
+                      "def": true
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_LootOnly",
+                      "label": "Loot Only",
+                      "def": false
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_SkipBosses",
+                      "label": "Skip Bosses",
+                      "def": false
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_BossMethod",
+                      "label": "Boss Method",
+                      "values": [
+                        "Normal",
+                        "Cheese"
+                      ],
+                      "def": "Cheese"
+                    },
+                    {
+                      "t": "dep",
+                      "on": "cp_BossMethod",
+                      "equals": "Cheese",
+                      "items": [
+                        {
+                          "t": "slider",
+                          "id": "cp_CheeseHeight",
+                          "label": "Cheese Height",
+                          "min": 100,
+                          "max": 1000,
+                          "def": 650,
+                          "suffix": "studs"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_KillTrauma",
+                      "label": "Kill Trauma Team",
+                      "def": false
+                    },
+                    {
+                      "t": "slider",
+                      "id": "cp_FarmDistance",
+                      "label": "Farm Distance",
+                      "min": -20,
+                      "max": 20,
+                      "def": -5,
+                      "dec": 1,
+                      "suffix": "studs"
+                    },
+                    {
+                      "t": "slider",
+                      "id": "cp_FightRange",
+                      "label": "Fight Range",
+                      "min": 0,
+                      "max": 150,
+                      "def": 0,
+                      "suffix": "studs"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_BeforeExtract",
+                      "label": "Before Extracting",
+                      "values": [
+                        "Kill All",
+                        "Loot Crates",
+                        "Loot Bodies"
+                      ],
+                      "multi": true,
+                      "def": [
+                        "Loot Bodies",
+                        "Loot Crates"
+                      ]
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_PickFirmware",
+                      "label": "Pick Up Firmware",
+                      "def": true
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_WaitMaxTac",
+                      "label": "Wait Out MaxTac",
+                      "def": true
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_DoOptional",
+                      "label": "Do Optional Objectives",
+                      "def": false
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_BringBackup",
+                      "label": "Bring AI Backup",
+                      "def": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "right": []
+        },
+        {
+          "name": "Combat",
+          "left": [
+            {
+              "title": "Silent Aim",
+              "icon": "ScanEye",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_SilentAim",
+                  "label": "Silent Aim",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_SilentAim",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "cp_SilentTargets",
+                      "label": "Targets",
+                      "values": [
+                        "Enemies",
+                        "Players"
+                      ],
+                      "multi": true,
+                      "def": [
+                        "Enemies"
+                      ]
+                    },
+                    {
+                      "t": "slider",
+                      "id": "cp_SilentFov",
+                      "label": "FOV",
+                      "min": 20,
+                      "max": 600,
+                      "def": 150,
+                      "suffix": "px"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_SilentShowFov",
+                      "label": "Show FOV",
+                      "def": true
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_SilentFovFrom",
+                      "label": "FOV From",
+                      "values": [
+                        "Mouse",
+                        "Screen Center"
+                      ],
+                      "def": "Mouse"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_SilentPriority",
+                      "label": "Priority",
+                      "values": [
+                        "Crosshair",
+                        "Distance",
+                        "Health"
+                      ],
+                      "def": "Crosshair"
+                    },
+                    {
+                      "t": "slider",
+                      "id": "cp_SilentRange",
+                      "label": "Range",
+                      "min": 20,
+                      "max": 1000,
+                      "def": 450,
+                      "suffix": "studs"
+                    },
+                    {
+                      "t": "slider",
+                      "id": "cp_SilentHitChance",
+                      "label": "Hit Chance",
+                      "min": 1,
+                      "max": 100,
+                      "def": 100,
+                      "suffix": "%"
+                    },
+                    {
+                      "t": "slider",
+                      "id": "cp_SilentMaxAngle",
+                      "label": "Max Angle",
+                      "min": 10,
+                      "max": 180,
+                      "def": 180,
+                      "suffix": "deg"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_SilentWallCheck",
+                      "label": "Wall Check",
+                      "def": true
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_SilentWallbang",
+                      "label": "Wallbang",
+                      "def": false
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_SilentIgnoreSpread",
+                      "label": "Ignore Spread",
+                      "def": true
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_SilentPrediction",
+                      "label": "Prediction",
+                      "def": true
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_SilentSkipDowned",
+                      "label": "Skip Downed",
+                      "def": true
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_SilentSkipSurrendered",
+                      "label": "Skip Surrendered",
+                      "def": true
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_SilentSkipCloaked",
+                      "label": "Skip Cloaked",
+                      "def": true
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_SilentMount",
+                      "label": "Shoulder Mounts",
+                      "def": false
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_SilentAbility",
+                      "label": "Arm Cannon",
+                      "def": false
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_HitNotify",
+                      "label": "Hit Notify",
+                      "def": true
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Fire",
+              "icon": "Target",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoFire",
+                  "label": "Auto Fire",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_AutoFire",
+                  "items": [
+                    {
+                      "t": "toggle",
+                      "id": "cp_FireEquip",
+                      "label": "Equip Gun",
+                      "def": true
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_AutoReload",
+                      "label": "Auto Reload",
+                      "def": true
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Raider Guard",
+              "icon": "ShieldAlert",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_RaiderGuard",
+                  "label": "Raider Guard",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_RaiderGuard",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "cp_RaiderAction",
+                      "label": "When A Raider Joins",
+                      "values": [
+                        "Kill",
+                        "Leave Server"
+                      ],
+                      "def": "Kill"
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Heal",
+              "icon": "FlaskConical",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoConsume",
+                  "label": "Auto Heal",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_AutoConsume",
+                  "items": [
+                    {
+                      "t": "slider",
+                      "id": "cp_HealBelow",
+                      "label": "Heal Below",
+                      "min": 10,
+                      "max": 90,
+                      "def": 60,
+                      "suffix": "%"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_SaveHeals",
+                      "label": "Save For Bosses",
+                      "def": false
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_UseAllMedkits",
+                      "label": "Use All Medkits",
+                      "def": false
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_PassiveHeal",
+                      "label": "Passive Heal",
+                      "def": false
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Suppressant",
+              "icon": "Pill",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoSuppress",
+                  "label": "Auto Suppressant",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_AutoSuppress",
+                  "items": [
+                    {
+                      "t": "slider",
+                      "id": "cp_SuppressAt",
+                      "label": "Strain At",
+                      "min": 25,
+                      "max": 95,
+                      "def": 60,
+                      "suffix": "%"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_SuppressItems",
+                      "label": "Use",
+                      "values": [
+                        "MilSuppressant",
+                        "Suppressant",
+                        "BootlegSuppressant"
+                      ],
+                      "multi": true,
+                      "def": [
+                        "Suppressant",
+                        "MilSuppressant"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Revive",
+              "icon": "HandHeart",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoRevive",
+                  "label": "Auto Revive",
+                  "def": false
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Quickhack",
+              "icon": "Cpu",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoQuickhack",
+                  "label": "Auto Quickhack",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_AutoQuickhack",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "cp_QuickhackPick",
+                      "label": "Hacks",
+                      "values": [
+                        "Loaded in game"
+                      ],
+                      "multi": true,
+                      "def": []
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Skills",
+              "icon": "Sparkles",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoSkills",
+                  "label": "Auto Skills",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_AutoSkills",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "cp_SkillPick",
+                      "label": "Skills",
+                      "values": [
+                        "Rush",
+                        "Burst",
+                        "Perk Q",
+                        "Perk H",
+                        "Chrome 1",
+                        "Chrome 2",
+                        "Chrome 3"
+                      ],
+                      "multi": true,
+                      "def": [
+                        "Perk Q",
+                        "Perk H",
+                        "Burst",
+                        "Rush"
+                      ]
+                    },
+                    {
+                      "t": "slider",
+                      "id": "cp_SkillHealBelow",
+                      "label": "Heal Skills Below",
+                      "min": 5,
+                      "max": 100,
+                      "def": 60,
+                      "suffix": "%"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_CapriMode",
+                      "label": "Capri Mode",
+                      "values": [
+                        "Chain Surge",
+                        "Blackout",
+                        "Turncoat",
+                        "Full Control",
+                        "Puppet Step"
+                      ],
+                      "def": "Chain Surge"
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            }
+          ],
+          "right": []
+        },
+        {
+          "name": "Hideout",
+          "left": [
+            {
+              "title": "Priority",
+              "icon": "ListOrdered",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "dropdown",
+                  "id": "cp_Priority",
+                  "label": "Priority",
+                  "values": [
+                    "Upkeep",
+                    "Shop",
+                    "Upgrade",
+                    "Craft",
+                    "Black Market",
+                    "Insurance",
+                    "Train",
+                    "Eat",
+                    "Perk",
+                    "Equip",
+                    "Cyberware",
+                    "Sell",
+                    "Daily",
+                    "Prestige",
+                    "Trait",
+                    "Psycho Token",
+                    "Capri Research"
+                  ],
+                  "multi": true,
+                  "def": []
+                }
+              ]
+            },
+            {
+              "title": "Auto Upkeep",
+              "icon": "Wrench",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoUpkeep",
+                  "label": "Auto Upkeep",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_AutoUpkeep",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "cp_UpkeepPick",
+                      "label": "Do",
+                      "values": [
+                        "Restock Ammo",
+                        "Heal Injuries",
+                        "Repair Chrome",
+                        "Repair Armor",
+                        "Repay Debt",
+                        "Therapy",
+                        "Detox",
+                        "Refill Pockets",
+                        "Buy Pockets",
+                        "Third Gun Slot"
+                      ],
+                      "multi": true,
+                      "def": [
+                        "Heal Injuries",
+                        "Restock Ammo"
+                      ]
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_SpecialAmmo",
+                      "label": "Special Ammo",
+                      "values": [
+                        "Armor-Piercing",
+                        "Explosive",
+                        "Smart",
+                        "Tracer"
+                      ],
+                      "multi": true,
+                      "def": []
+                    },
+                    {
+                      "t": "slider",
+                      "id": "cp_UpkeepKeep",
+                      "label": "Keep Money",
+                      "min": 0,
+                      "max": 1000000,
+                      "def": 0
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Shop",
+              "icon": "ShoppingCart",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoShop",
+                  "label": "Auto Shop",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_AutoShop",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "cp_ShopItems",
+                      "label": "Items",
+                      "values": [
+                        "Medkit"
+                      ],
+                      "multi": true,
+                      "def": []
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Sell",
+              "icon": "BadgeDollarSign",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "dropdown",
+                  "id": "cp_SellPick",
+                  "label": "Sell",
+                  "values": [
+                    "Loot",
+                    "Weapons",
+                    "Armor",
+                    "Consumables",
+                    "Gear",
+                    "Chrome"
+                  ],
+                  "multi": true,
+                  "def": [
+                    "Loot"
+                  ]
+                },
+                {
+                  "t": "dropdown",
+                  "id": "cp_SellKeepLoot",
+                  "label": "Keep Loot",
+                  "values": [
+                    "Loaded in game"
+                  ],
+                  "multi": true,
+                  "def": []
+                },
+                {
+                  "t": "dropdown",
+                  "id": "cp_SellKeepWeapons",
+                  "label": "Keep Weapons",
+                  "values": [
+                    "Loaded in game"
+                  ],
+                  "multi": true,
+                  "def": []
+                },
+                {
+                  "t": "dropdown",
+                  "id": "cp_SellKeepArmor",
+                  "label": "Keep Armor",
+                  "values": [
+                    "Loaded in game"
+                  ],
+                  "multi": true,
+                  "def": []
+                },
+                {
+                  "t": "dropdown",
+                  "id": "cp_SellKeepConsumables",
+                  "label": "Keep Consumables",
+                  "values": [
+                    "Loaded in game"
+                  ],
+                  "multi": true,
+                  "def": []
+                },
+                {
+                  "t": "dropdown",
+                  "id": "cp_SellKeepGear",
+                  "label": "Keep Gear",
+                  "values": [
+                    "Loaded in game"
+                  ],
+                  "multi": true,
+                  "def": []
+                },
+                {
+                  "t": "dropdown",
+                  "id": "cp_SellChrome",
+                  "label": "Sell Chrome",
+                  "values": [
+                    "Loaded in game"
+                  ],
+                  "multi": true,
+                  "def": []
+                },
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoSell",
+                  "label": "Auto Sell",
+                  "def": false
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Upgrade",
+              "icon": "Hammer",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoUpgrade",
+                  "label": "Auto Upgrade",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_AutoUpgrade",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "cp_UpgradePick",
+                      "label": "Upgrade",
+                      "values": [
+                        "Workbench",
+                        "Armory",
+                        "MedBay",
+                        "Gym",
+                        "Security",
+                        "Comms",
+                        "Lounge",
+                        "Repair",
+                        "Move Up"
+                      ],
+                      "multi": true,
+                      "def": [
+                        "Repair",
+                        "Armory",
+                        "Comms",
+                        "Workbench",
+                        "Move Up",
+                        "Lounge",
+                        "MedBay",
+                        "Gym",
+                        "Security"
+                      ]
+                    },
+                    {
+                      "t": "slider",
+                      "id": "cp_UpgradeKeep",
+                      "label": "Keep Crew Money",
+                      "min": 0,
+                      "max": 50000,
+                      "def": 2000
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Eat",
+              "icon": "ChefHat",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoEat",
+                  "label": "Auto Eat",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_AutoEat",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "cp_EatFood",
+                      "label": "Food",
+                      "values": [
+                        "NicolaCola"
+                      ],
+                      "multi": true,
+                      "def": [
+                        "NicolaCola"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Train",
+              "icon": "GraduationCap",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoTrain",
+                  "label": "Auto Train",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_AutoTrain",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "cp_TrainStats",
+                      "label": "Stats",
+                      "values": [
+                        "Strength",
+                        "Reflex",
+                        "Endurance",
+                        "Intelligence",
+                        "Technical",
+                        "Stealth",
+                        "Netrunning"
+                      ],
+                      "multi": true,
+                      "def": [
+                        "Reflex"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Perk",
+              "icon": "Sparkles",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoPerk",
+                  "label": "Auto Perk",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_AutoPerk",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "cp_PerkTrees",
+                      "label": "Trees",
+                      "values": [
+                        "Strength",
+                        "Reflex",
+                        "Technical",
+                        "Endurance",
+                        "Netrunning",
+                        "Intelligence",
+                        "Stealth",
+                        "Combat",
+                        "Chrome",
+                        "Capri",
+                        "Gorilla",
+                        "Mounts",
+                        "Mantis"
+                      ],
+                      "multi": true,
+                      "def": []
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_PerkAllowLock",
+                      "label": "Allow Build Lock",
+                      "def": false
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Daily",
+              "icon": "CalendarCheck",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoDaily",
+                  "label": "Auto Daily",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_AutoDaily",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "cp_DailyReward",
+                      "label": "Reward",
+                      "values": [
+                        "cash",
+                        "spins",
+                        "perks"
+                      ],
+                      "def": "cash"
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Capri Research",
+              "icon": "Search",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_CapriResearch",
+                  "label": "Auto Capri Research",
+                  "def": false
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Prestige",
+              "icon": "TrendingUp",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoPrestige",
+                  "label": "Auto Prestige",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_AutoPrestige",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "cp_PrestigeRoll",
+                      "label": "Roll",
+                      "values": [
+                        "Keep",
+                        "Swap"
+                      ],
+                      "def": "Keep"
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Insurance",
+              "icon": "HeartPulse",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoTrauma",
+                  "label": "Auto Insurance",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_AutoTrauma",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "cp_CoverPick",
+                      "label": "Buy",
+                      "values": [
+                        "Trauma Team",
+                        "Premium"
+                      ],
+                      "multi": true,
+                      "def": [
+                        "Trauma Team"
+                      ]
+                    },
+                    {
+                      "t": "slider",
+                      "id": "cp_CoverKeep",
+                      "label": "Keep Money",
+                      "min": 0,
+                      "max": 1000000,
+                      "def": 0
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Craft",
+              "icon": "Wrench",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoCraft",
+                  "label": "Auto Craft",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_AutoCraft",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "cp_CraftMods",
+                      "label": "Mods",
+                      "values": [
+                        "Loaded in game"
+                      ],
+                      "multi": true,
+                      "def": []
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_CraftGuns",
+                      "label": "Guns",
+                      "values": [
+                        "Main Gun",
+                        "Sidearm",
+                        "Third Gun"
+                      ],
+                      "multi": true,
+                      "def": [
+                        "Main Gun",
+                        "Sidearm"
+                      ]
+                    },
+                    {
+                      "t": "slider",
+                      "id": "cp_CraftKeep",
+                      "label": "Keep Crew Money",
+                      "min": 0,
+                      "max": 50000,
+                      "def": 5000
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Equip",
+              "icon": "TShirt",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "dropdown",
+                  "id": "cp_EquipNodes",
+                  "label": "Equip",
+                  "values": [
+                    "Weapons",
+                    "Armor",
+                    "Items",
+                    "Accessories"
+                  ],
+                  "multi": true,
+                  "def": [
+                    "Armor",
+                    "Weapons",
+                    "Items"
+                  ]
+                },
+                {
+                  "t": "dropdown",
+                  "id": "cp_EquipWeapons",
+                  "label": "Weapons",
+                  "values": [
+                    "Loaded in game"
+                  ],
+                  "multi": true,
+                  "def": []
+                },
+                {
+                  "t": "dropdown",
+                  "id": "cp_EquipArmor",
+                  "label": "Armor",
+                  "values": [
+                    "Loaded in game"
+                  ],
+                  "multi": true,
+                  "def": []
+                },
+                {
+                  "t": "dropdown",
+                  "id": "cp_EquipItems",
+                  "label": "Items",
+                  "values": [
+                    "Loaded in game"
+                  ],
+                  "multi": true,
+                  "def": []
+                },
+                {
+                  "t": "dropdown",
+                  "id": "cp_EquipAccessories",
+                  "label": "Accessories",
+                  "values": [
+                    "Loaded in game"
+                  ],
+                  "multi": true,
+                  "def": []
+                },
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoEquip",
+                  "label": "Auto Equip Best",
+                  "def": false
+                },
+                {
+                  "t": "button",
+                  "label": "Equip Best"
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Black Market",
+              "icon": "Skull",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoBlackMarket",
+                  "label": "Auto Black Market",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_AutoBlackMarket",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "cp_BlackMarketItems",
+                      "label": "Buy",
+                      "values": [
+                        "Blueprint",
+                        "Intel",
+                        "Medkit"
+                      ],
+                      "multi": true,
+                      "def": []
+                    },
+                    {
+                      "t": "slider",
+                      "id": "cp_BlackMarketKeep",
+                      "label": "Keep Crew Money",
+                      "min": 0,
+                      "max": 50000,
+                      "def": 2000
+                    },
+                    {
+                      "t": "label",
+                      "text": "<font color=\"#f87171\">Black market implants replace the chrome in their slot.</font>"
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            }
+          ],
+          "right": []
+        },
+        {
+          "name": "Character",
+          "left": [
+            {
+              "title": "Cyberware Loadout",
+              "icon": "Cpu",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_CyberLoadout",
+                  "label": "Cyberware Loadout",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_CyberLoadout",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "cp_CyberEyes",
+                      "label": "Eyes",
+                      "values": [
+                        "Keep",
+                        "None"
+                      ],
+                      "def": "Keep"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_CyberArms",
+                      "label": "Arms",
+                      "values": [
+                        "Keep",
+                        "None"
+                      ],
+                      "def": "Keep"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_CyberHands",
+                      "label": "Hands",
+                      "values": [
+                        "Keep",
+                        "None"
+                      ],
+                      "def": "Keep"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_CyberNervous",
+                      "label": "Nervous",
+                      "values": [
+                        "Keep",
+                        "None"
+                      ],
+                      "def": "Keep"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_CyberLegs",
+                      "label": "Legs",
+                      "values": [
+                        "Keep",
+                        "None"
+                      ],
+                      "def": "Keep"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_CyberSkin",
+                      "label": "Skin",
+                      "values": [
+                        "Keep",
+                        "None"
+                      ],
+                      "def": "Keep"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_CyberHeart",
+                      "label": "Heart",
+                      "values": [
+                        "Keep",
+                        "None"
+                      ],
+                      "def": "Keep"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_CyberBrain",
+                      "label": "Brain",
+                      "values": [
+                        "Keep",
+                        "None"
+                      ],
+                      "def": "Keep"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_CyberFace",
+                      "label": "Face",
+                      "values": [
+                        "Keep",
+                        "None"
+                      ],
+                      "def": "Keep"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_CyberShoulders",
+                      "label": "Shoulders",
+                      "values": [
+                        "Keep",
+                        "None"
+                      ],
+                      "def": "Keep"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_CyberDeck",
+                      "label": "Deck",
+                      "values": [
+                        "Keep",
+                        "None"
+                      ],
+                      "def": "Keep"
+                    },
+                    {
+                      "t": "label",
+                      "text": "<font color=\"#f87171\">Installing costs the full price from your wallet; removing refunds 30%.</font>"
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Ability Farm",
+              "icon": "Zap",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AbilityFarm",
+                  "label": "Ability Farm",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_AbilityFarm",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "cp_AbilitySlots",
+                      "label": "Slots",
+                      "values": [
+                        "Chrome 1",
+                        "Chrome 2",
+                        "Chrome 3"
+                      ],
+                      "multi": true,
+                      "def": [
+                        "Chrome 1"
+                      ]
+                    },
+                    {
+                      "t": "slider",
+                      "id": "cp_AbilityMaxStrain",
+                      "label": "Max Strain",
+                      "min": 10,
+                      "max": 90,
+                      "def": 45,
+                      "suffix": "%"
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Born Trait",
+              "tabs": [
+                {
+                  "name": "New Character",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "cp_TraitKeep",
+                      "label": "Keep",
+                      "values": [
+                        "Edgerunner"
+                      ],
+                      "multi": true,
+                      "def": []
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_TraitStore",
+                      "label": "Store Hits",
+                      "def": false
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_TraitFarm",
+                      "label": "Auto Born Trait",
+                      "def": false
+                    },
+                    {
+                      "t": "dep",
+                      "on": "cp_TraitFarm",
+                      "items": [
+                        {
+                          "t": "dropdown",
+                          "id": "cp_Height",
+                          "label": "Height",
+                          "values": [
+                            "Average"
+                          ],
+                          "def": "Average"
+                        },
+                        {
+                          "t": "dropdown",
+                          "id": "cp_Build",
+                          "label": "Build",
+                          "values": [
+                            "Average"
+                          ],
+                          "def": "Average"
+                        },
+                        {
+                          "t": "dropdown",
+                          "id": "cp_RunMods",
+                          "label": "Run Mods",
+                          "values": [
+                            "Loaded in game"
+                          ],
+                          "multi": true,
+                          "def": []
+                        },
+                        {
+                          "t": "label",
+                          "text": "Every miss deletes the current character (level, stats, chrome)."
+                        }
+                      ]
+                    },
+                    {
+                      "t": "label",
+                      "text": "Idle"
+                    }
+                  ]
+                },
+                {
+                  "name": "Rerolls",
+                  "items": [
+                    {
+                      "t": "toggle",
+                      "id": "cp_AutoTrait",
+                      "label": "Auto Reroll",
+                      "def": false
+                    },
+                    {
+                      "t": "dep",
+                      "on": "cp_AutoTrait",
+                      "items": [
+                        {
+                          "t": "label",
+                          "text": "Rerolls are bought with Robux; a reroll can lose your trait."
+                        }
+                      ]
+                    },
+                    {
+                      "t": "label",
+                      "text": "Idle"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "right": [
+            {
+              "title": "Psycho Token",
+              "icon": "Gift",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "dropdown",
+                  "id": "cp_TokenPicks",
+                  "label": "Claim",
+                  "values": [
+                    "Ultimate Sandevistan",
+                    "Prime Smasher Brain",
+                    "Blackhand"
+                  ],
+                  "multi": true,
+                  "def": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Settings",
+          "left": [
+            {
+              "title": "Movement",
+              "icon": "Move",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "slider",
+                  "id": "cp_TweenSpeed",
+                  "label": "Tween Speed",
+                  "min": 20,
+                  "max": 200,
+                  "def": 60,
+                  "suffix": "studs/s"
+                }
+              ]
+            },
+            {
+              "title": "New Orders",
+              "icon": "PhoneCall",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoOrders",
+                  "label": "New Orders",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_AutoOrders",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "cp_OrdersAnswer",
+                      "label": "Answer",
+                      "values": [
+                        "Accept",
+                        "Refuse"
+                      ],
+                      "def": "Accept"
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            }
+          ],
+          "right": [
+            {
+              "title": "Targets",
+              "icon": "ListOrdered",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "dropdown",
+                  "id": "cp_TargetPriority",
+                  "label": "Priority",
+                  "values": [
+                    "Gunners First",
+                    "Closest",
+                    "Lowest HP",
+                    "Boss First"
+                  ],
+                  "def": "Gunners First"
+                },
+                {
+                  "t": "dropdown",
+                  "id": "cp_FirePart",
+                  "label": "Aim Part",
+                  "values": [
+                    "Head",
+                    "Body",
+                    "Closest"
+                  ],
+                  "def": "Head"
+                }
+              ]
+            },
+            {
+              "title": "Minigames",
+              "icon": "Puzzle",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoHack",
+                  "label": "Auto Hack",
+                  "def": true
+                },
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoNetJam",
+                  "label": "Auto Net Jam",
+                  "def": true
+                },
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoFightIt",
+                  "label": "Auto Fight It",
+                  "def": true
+                },
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoComeTo",
+                  "label": "Auto Come To",
+                  "def": true
+                },
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoJamCalls",
+                  "label": "Auto Jam Calls",
+                  "def": true
+                },
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoRip",
+                  "label": "Auto Rip Chrome",
+                  "def": true
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Player",
+      "icon": "PersonStanding",
+      "left": [
+        {
+          "title": "Modifiers",
+          "icon": "SlidersHorizontal",
+          "collapsed": true,
+          "items": [
+            {
+              "t": "toggle",
+              "id": "FlightEnabled",
+              "label": "Fly",
+              "def": false,
+              "key": "Y"
+            },
+            {
+              "t": "dep",
+              "on": "FlightEnabled",
+              "items": [
+                {
+                  "t": "slider",
+                  "id": "FlightSpeed",
+                  "label": "Fly Speed",
+                  "min": 30,
+                  "max": 400,
+                  "def": 100
+                }
+              ]
+            },
+            {
+              "t": "toggle",
+              "id": "JumpPower",
+              "label": "Jump Power",
+              "def": false
+            },
+            {
+              "t": "dep",
+              "on": "JumpPower",
+              "items": [
+                {
+                  "t": "slider",
+                  "id": "JumpHeight",
+                  "label": "Jump Height",
+                  "min": 5,
+                  "max": 200,
+                  "def": 7.2,
+                  "dec": 1
+                }
+              ]
+            },
+            {
+              "t": "toggle",
+              "id": "PU_IgnoreJumpLock",
+              "label": "Ignore Jump Lock",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "PU_BunnyHop",
+              "label": "Bunny Hop",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "InfiniteJump",
+              "label": "Infinite Jump",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "SpeedEnabled",
+              "label": "Speed",
+              "def": false
+            },
+            {
+              "t": "dep",
+              "on": "SpeedEnabled",
+              "items": [
+                {
+                  "t": "slider",
+                  "id": "SpeedValue",
+                  "label": "Speed Value",
+                  "min": 16,
+                  "max": 300,
+                  "def": 30
+                }
+              ]
+            },
+            {
+              "t": "toggle",
+              "id": "ClickTPEnabled",
+              "label": "Click To Teleport",
+              "def": false
+            }
+          ]
+        }
+      ],
+      "right": [
+        {
+          "title": "Removals",
+          "icon": "Eraser",
+          "collapsed": true,
+          "items": [
+            {
+              "t": "toggle",
+              "id": "PU_AntiVoid",
+              "label": "Anti Void",
+              "def": false
+            },
+            {
+              "t": "dep",
+              "on": "PU_AntiVoid",
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "PU_AntiVoidLower",
+                  "label": "Lower The Void",
+                  "def": true
+                }
+              ]
+            },
+            {
+              "t": "toggle",
+              "id": "NoclipEnabled",
+              "label": "NoClip",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "RemoveKillBricks",
+              "label": "No Kill Bricks",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "PU_AntiFling",
+              "label": "Anti Fling",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "AntiAFK_Toggle",
+              "label": "Anti-AFK",
+              "def": true
+            },
+            {
+              "t": "toggle",
+              "id": "cp_NoStun",
+              "label": "No Stun",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "cp_NoRagdoll",
+              "label": "No Ragdoll",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "cp_NoKnockback",
+              "label": "No Knockback",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "cp_NoSlow",
+              "label": "No Slow",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "cp_NoFallDamage",
+              "label": "No Fall Damage",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "cp_NoFlash",
+              "label": "No Flash",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "cp_NoPsycheFX",
+              "label": "No Psyche FX",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "cp_NoEpisodes",
+              "label": "No Psyche Episodes",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "cp_NoRecoil",
+              "label": "No Recoil",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "cp_NoSpread",
+              "label": "No Spread",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "cp_FullAuto",
+              "label": "Full Auto",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "cp_NoOverheat",
+              "label": "No Overheat",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "cp_RapidFire",
+              "label": "Rapid Fire",
+              "def": false
+            },
+            {
+              "t": "dep",
+              "on": "cp_RapidFire",
+              "items": [
+                {
+                  "t": "slider",
+                  "id": "cp_RapidFireMult",
+                  "label": "Rapid Fire Speed",
+                  "min": 1,
+                  "max": 3,
+                  "def": 1.25,
+                  "dec": 2,
+                  "suffix": "x"
+                }
+              ]
+            },
+            {
+              "t": "toggle",
+              "id": "cp_NoShake",
+              "label": "No Camera Shake",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "cp_InstantInteract",
+              "label": "Instant Interact",
+              "def": true
+            }
+          ]
+        },
+        {
+          "title": "Utilities",
+          "icon": "Wrench",
+          "collapsed": true,
+          "items": [
+            {
+              "t": "button",
+              "label": "Quick Reset"
+            },
+            {
+              "t": "toggle",
+              "id": "PU_TpOnDeath",
+              "label": "TP Back On Death",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "AutoRejoin",
+              "label": "Auto Rejoin",
+              "def": false
+            },
+            {
+              "t": "button",
+              "label": "Unstuck"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Visuals",
+      "icon": "ScanEye",
+      "pages": [
+        {
+          "name": "ESP",
+          "left": [
+            {
+              "title": "Players",
+              "icon": "ScanFace",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "Players_Enable",
+                  "label": "Enable Player ESP",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "Players_Enable",
+                  "items": [
+                    {
+                      "t": "toggle",
+                      "id": "Players_Weapon",
+                      "label": "Held Item",
+                      "def": true
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Players_Nearest",
+                      "label": "Closest Player Only",
+                      "def": false
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Players_ShowMe",
+                      "label": "Include My Character",
+                      "def": false
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Players_Role",
+                      "label": "Role / Crew",
+                      "def": true
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Players_Tags",
+                      "label": "Staff Tag",
+                      "def": true
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "Players_Show",
+                      "label": "Show Players",
+                      "values": [
+                        "Loaded in game"
+                      ],
+                      "multi": true,
+                      "def": []
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Players_Box",
+                      "label": "Box",
+                      "def": true,
+                      "color": "#ff4646"
+                    },
+                    {
+                      "t": "dep",
+                      "on": "Players_Box",
+                      "items": [
+                        {
+                          "t": "toggle",
+                          "id": "Players_BoxOutline",
+                          "label": "Outline",
+                          "def": true
+                        },
+                        {
+                          "t": "toggle",
+                          "id": "Players_Box3d",
+                          "label": "3D Box",
+                          "def": false
+                        },
+                        {
+                          "t": "toggle",
+                          "id": "Players_BoxFill",
+                          "label": "Fill",
+                          "def": false
+                        },
+                        {
+                          "t": "slider",
+                          "id": "Players_BoxFillAlpha",
+                          "label": "Fill Opacity",
+                          "min": 0,
+                          "max": 100,
+                          "def": 35,
+                          "suffix": "%"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Players_Name",
+                      "label": "Name",
+                      "def": true,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Players_Info",
+                      "label": "Player Details",
+                      "def": true,
+                      "color": "#dcdcdc"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Players_Distance",
+                      "label": "Distance",
+                      "def": false,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "dep",
+                      "on": "Players_Distance",
+                      "items": [
+                        {
+                          "t": "slider",
+                          "id": "Players_MaxDistance",
+                          "label": "Max Distance",
+                          "min": 50,
+                          "max": 10000,
+                          "def": 5000,
+                          "suffix": "studs"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Players_HealthBar",
+                      "label": "Health Bar",
+                      "def": true
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Players_HealthText",
+                      "label": "Health Text",
+                      "def": false
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Players_Tracer",
+                      "label": "Tracer",
+                      "def": false,
+                      "color": "#ff4646"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Players_Skeleton",
+                      "label": "Skeleton",
+                      "def": false,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Players_Arrow",
+                      "label": "Off-Screen Arrow",
+                      "def": false,
+                      "color": "#ff4646"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Players_Chams",
+                      "label": "Chams",
+                      "def": false,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "dep",
+                      "on": "Players_Chams",
+                      "items": [
+                        {
+                          "t": "toggle",
+                          "id": "Players_ChamsVisible",
+                          "label": "Visible-Only",
+                          "def": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Hostages",
+              "icon": "Users",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "Civilians_Enable",
+                  "label": "Enable Hostage ESP",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "Civilians_Enable",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "Civilians_Show",
+                      "label": "Show",
+                      "values": [
+                        "Loaded in game"
+                      ],
+                      "multi": true,
+                      "def": []
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Civilians_Box",
+                      "label": "Box",
+                      "def": false,
+                      "color": "#78dcff"
+                    },
+                    {
+                      "t": "dep",
+                      "on": "Civilians_Box",
+                      "items": [
+                        {
+                          "t": "toggle",
+                          "id": "Civilians_BoxOutline",
+                          "label": "Outline",
+                          "def": true
+                        },
+                        {
+                          "t": "toggle",
+                          "id": "Civilians_Box3d",
+                          "label": "3D Box",
+                          "def": false
+                        },
+                        {
+                          "t": "toggle",
+                          "id": "Civilians_BoxFill",
+                          "label": "Fill",
+                          "def": false
+                        },
+                        {
+                          "t": "slider",
+                          "id": "Civilians_BoxFillAlpha",
+                          "label": "Fill Opacity",
+                          "min": 0,
+                          "max": 100,
+                          "def": 35,
+                          "suffix": "%"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Civilians_Name",
+                      "label": "Name",
+                      "def": true,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Civilians_Info",
+                      "label": "Details",
+                      "def": false,
+                      "color": "#dcdcdc"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Civilians_Distance",
+                      "label": "Distance",
+                      "def": true,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "dep",
+                      "on": "Civilians_Distance",
+                      "items": [
+                        {
+                          "t": "slider",
+                          "id": "Civilians_MaxDistance",
+                          "label": "Max Distance",
+                          "min": 50,
+                          "max": 10000,
+                          "def": 5000,
+                          "suffix": "studs"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Civilians_HealthBar",
+                      "label": "Health Bar",
+                      "def": true
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Civilians_HealthText",
+                      "label": "Health Text",
+                      "def": false
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Civilians_Tracer",
+                      "label": "Tracer",
+                      "def": false,
+                      "color": "#78dcff"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Civilians_Skeleton",
+                      "label": "Skeleton",
+                      "def": false,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Civilians_Arrow",
+                      "label": "Off-Screen Arrow",
+                      "def": false,
+                      "color": "#78dcff"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Civilians_Chams",
+                      "label": "Chams",
+                      "def": false,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "dep",
+                      "on": "Civilians_Chams",
+                      "items": [
+                        {
+                          "t": "toggle",
+                          "id": "Civilians_ChamsVisible",
+                          "label": "Visible-Only",
+                          "def": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Loot",
+              "icon": "Package",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "Loot_Enable",
+                  "label": "Enable Loot ESP",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "Loot_Enable",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "Loot_Show",
+                      "label": "Show",
+                      "values": [
+                        "Loaded in game"
+                      ],
+                      "multi": true,
+                      "def": []
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Loot_Name",
+                      "label": "Name",
+                      "def": true,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Loot_Info",
+                      "label": "Details",
+                      "def": false,
+                      "color": "#dcdcdc"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Loot_Distance",
+                      "label": "Distance",
+                      "def": true,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "dep",
+                      "on": "Loot_Distance",
+                      "items": [
+                        {
+                          "t": "slider",
+                          "id": "Loot_MaxDistance",
+                          "label": "Max Distance",
+                          "min": 50,
+                          "max": 10000,
+                          "def": 5000,
+                          "suffix": "studs"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Loot_Tracer",
+                      "label": "Tracer",
+                      "def": false,
+                      "color": "#ffdc5a"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Loot_Arrow",
+                      "label": "Off-Screen Arrow",
+                      "def": false,
+                      "color": "#ffdc5a"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "NPCs",
+              "icon": "User",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "Npcs_Enable",
+                  "label": "Enable NPC ESP",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "Npcs_Enable",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "Npcs_Show",
+                      "label": "Show",
+                      "values": [
+                        "Loaded in game"
+                      ],
+                      "multi": true,
+                      "def": []
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Npcs_Name",
+                      "label": "Name",
+                      "def": true,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Npcs_Info",
+                      "label": "Details",
+                      "def": false,
+                      "color": "#dcdcdc"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Npcs_Distance",
+                      "label": "Distance",
+                      "def": true,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "dep",
+                      "on": "Npcs_Distance",
+                      "items": [
+                        {
+                          "t": "slider",
+                          "id": "Npcs_MaxDistance",
+                          "label": "Max Distance",
+                          "min": 50,
+                          "max": 10000,
+                          "def": 5000,
+                          "suffix": "studs"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Npcs_Tracer",
+                      "label": "Tracer",
+                      "def": false,
+                      "color": "#c8a0ff"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Npcs_Arrow",
+                      "label": "Off-Screen Arrow",
+                      "def": false,
+                      "color": "#c8a0ff"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Network Ownership ESP",
+              "icon": "Network",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "label",
+                  "text": "Your executor has no isnetworkowner, so this cannot run here."
+                }
+              ]
+            },
+            {
+              "title": "Bullet Tracers",
+              "icon": "Zap",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_BulletTracers",
+                  "label": "Bullet Tracers",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_BulletTracers",
+                  "items": [
+                    {
+                      "t": "color",
+                      "id": "cp_TracerColor",
+                      "label": "Color",
+                      "def": "#a06eff"
+                    },
+                    {
+                      "t": "slider",
+                      "id": "cp_TracerLife",
+                      "label": "Lifetime",
+                      "min": 0.2,
+                      "max": 3,
+                      "def": 1,
+                      "dec": 1,
+                      "suffix": "s"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "right": [
+            {
+              "title": "Radar",
+              "icon": "Radar",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "Radar_Enable",
+                  "label": "Enable Radar",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "Radar_Enable",
+                  "items": [
+                    {
+                      "t": "slider",
+                      "id": "Radar_Range",
+                      "label": "Range",
+                      "min": 100,
+                      "max": 2000,
+                      "def": 500,
+                      "suffix": "studs"
+                    },
+                    {
+                      "t": "slider",
+                      "id": "Radar_Scale",
+                      "label": "HUD Scale",
+                      "min": 50,
+                      "max": 200,
+                      "def": 100,
+                      "suffix": "%"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "Radar_Mode",
+                      "label": "Rotation Mode",
+                      "values": [
+                        "Camera",
+                        "North"
+                      ],
+                      "def": "Camera"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Enemies",
+              "icon": "Skull",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "Enemies_Enable",
+                  "label": "Enable Enemy ESP",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "Enemies_Enable",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "Enemies_Show",
+                      "label": "Show",
+                      "values": [
+                        "Loaded in game"
+                      ],
+                      "multi": true,
+                      "def": []
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Enemies_Box",
+                      "label": "Box",
+                      "def": false,
+                      "color": "#ff5a5a"
+                    },
+                    {
+                      "t": "dep",
+                      "on": "Enemies_Box",
+                      "items": [
+                        {
+                          "t": "toggle",
+                          "id": "Enemies_BoxOutline",
+                          "label": "Outline",
+                          "def": true
+                        },
+                        {
+                          "t": "toggle",
+                          "id": "Enemies_Box3d",
+                          "label": "3D Box",
+                          "def": false
+                        },
+                        {
+                          "t": "toggle",
+                          "id": "Enemies_BoxFill",
+                          "label": "Fill",
+                          "def": false
+                        },
+                        {
+                          "t": "slider",
+                          "id": "Enemies_BoxFillAlpha",
+                          "label": "Fill Opacity",
+                          "min": 0,
+                          "max": 100,
+                          "def": 35,
+                          "suffix": "%"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Enemies_Name",
+                      "label": "Name",
+                      "def": true,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Enemies_Info",
+                      "label": "Details",
+                      "def": false,
+                      "color": "#dcdcdc"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Enemies_Distance",
+                      "label": "Distance",
+                      "def": true,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "dep",
+                      "on": "Enemies_Distance",
+                      "items": [
+                        {
+                          "t": "slider",
+                          "id": "Enemies_MaxDistance",
+                          "label": "Max Distance",
+                          "min": 50,
+                          "max": 10000,
+                          "def": 5000,
+                          "suffix": "studs"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Enemies_HealthBar",
+                      "label": "Health Bar",
+                      "def": true
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Enemies_HealthText",
+                      "label": "Health Text",
+                      "def": false
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Enemies_Tracer",
+                      "label": "Tracer",
+                      "def": false,
+                      "color": "#ff5a5a"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Enemies_Skeleton",
+                      "label": "Skeleton",
+                      "def": false,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Enemies_Arrow",
+                      "label": "Off-Screen Arrow",
+                      "def": false,
+                      "color": "#ff5a5a"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Enemies_Chams",
+                      "label": "Chams",
+                      "def": false,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "dep",
+                      "on": "Enemies_Chams",
+                      "items": [
+                        {
+                          "t": "toggle",
+                          "id": "Enemies_ChamsVisible",
+                          "label": "Visible-Only",
+                          "def": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Objectives",
+              "icon": "Target",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "Objectives_Enable",
+                  "label": "Enable Objective ESP",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "Objectives_Enable",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "Objectives_Show",
+                      "label": "Show",
+                      "values": [
+                        "Loaded in game"
+                      ],
+                      "multi": true,
+                      "def": []
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Objectives_Name",
+                      "label": "Name",
+                      "def": true,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Objectives_Info",
+                      "label": "Details",
+                      "def": false,
+                      "color": "#dcdcdc"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Objectives_Distance",
+                      "label": "Distance",
+                      "def": true,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "dep",
+                      "on": "Objectives_Distance",
+                      "items": [
+                        {
+                          "t": "slider",
+                          "id": "Objectives_MaxDistance",
+                          "label": "Max Distance",
+                          "min": 50,
+                          "max": 10000,
+                          "def": 5000,
+                          "suffix": "studs"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Objectives_Tracer",
+                      "label": "Tracer",
+                      "def": false,
+                      "color": "#8cff8c"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Objectives_Arrow",
+                      "label": "Off-Screen Arrow",
+                      "def": false,
+                      "color": "#8cff8c"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Extraction",
+              "icon": "LogOut",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "Extraction_Enable",
+                  "label": "Enable Extraction ESP",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "Extraction_Enable",
+                  "items": [
+                    {
+                      "t": "toggle",
+                      "id": "Extraction_Name",
+                      "label": "Name",
+                      "def": true,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Extraction_Info",
+                      "label": "Details",
+                      "def": false,
+                      "color": "#dcdcdc"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Extraction_Distance",
+                      "label": "Distance",
+                      "def": true,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "dep",
+                      "on": "Extraction_Distance",
+                      "items": [
+                        {
+                          "t": "slider",
+                          "id": "Extraction_MaxDistance",
+                          "label": "Max Distance",
+                          "min": 50,
+                          "max": 10000,
+                          "def": 5000,
+                          "suffix": "studs"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Extraction_Tracer",
+                      "label": "Tracer",
+                      "def": false,
+                      "color": "#50c8dc"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Extraction_Arrow",
+                      "label": "Off-Screen Arrow",
+                      "def": false,
+                      "color": "#50c8dc"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Misc",
+          "left": [
+            {
+              "title": "View Settings",
+              "icon": "Focus",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "InfiniteCamera",
+                  "label": "Infinite Zoom",
+                  "def": false
+                },
+                {
+                  "t": "toggle",
+                  "id": "CAM_ThirdPerson",
+                  "label": "Force Third Person",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "CAM_ThirdPerson",
+                  "items": [
+                    {
+                      "t": "slider",
+                      "id": "CAM_ThirdPersonDist",
+                      "label": "Closest Zoom",
+                      "min": 2,
+                      "max": 40,
+                      "def": 10,
+                      "suffix": "studs"
+                    }
+                  ]
+                },
+                {
+                  "t": "slider",
+                  "id": "CameraFOV",
+                  "label": "Camera FOV",
+                  "min": 40,
+                  "max": 120,
+                  "def": 70
+                },
+                {
+                  "t": "toggle",
+                  "id": "ZOOM_Enable",
+                  "label": "Zoom",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "ZOOM_Enable",
+                  "items": [
+                    {
+                      "t": "slider",
+                      "id": "ZOOM_Strength",
+                      "label": "Zoom Strength",
+                      "min": 1,
+                      "max": 10,
+                      "def": 2,
+                      "dec": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "World Effects",
+              "icon": "SunMoon",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "NoFog",
+                  "label": "No Fog",
+                  "def": false
+                },
+                {
+                  "t": "toggle",
+                  "id": "Fullbright",
+                  "label": "Fullbright",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "Fullbright",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "Fullbright_Mode",
+                      "label": "Lighting Mode",
+                      "values": [
+                        "Passive",
+                        "Aggressive"
+                      ],
+                      "def": "Aggressive"
+                    },
+                    {
+                      "t": "slider",
+                      "id": "Fullbright_Brightness",
+                      "label": "Brightness",
+                      "min": 0.01,
+                      "max": 5,
+                      "def": 1,
+                      "dec": 3
+                    }
+                  ]
+                },
+                {
+                  "t": "toggle",
+                  "id": "XRay",
+                  "label": "X-Ray",
+                  "def": false
+                }
+              ]
+            }
+          ],
+          "right": [
+            {
+              "title": "Free Camera",
+              "icon": "Aperture",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "FreecamEnabled",
+                  "label": "Freecam",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "FreecamEnabled",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "FreecamMode",
+                      "label": "Freecam Type",
+                      "values": [
+                        "Cinematic",
+                        "Functional"
+                      ],
+                      "def": "Cinematic"
+                    },
+                    {
+                      "t": "slider",
+                      "id": "FreecamSensitivity",
+                      "label": "Freecam Sensitivity",
+                      "min": 0.1,
+                      "max": 3,
+                      "def": 1,
+                      "dec": 2
+                    },
+                    {
+                      "t": "slider",
+                      "id": "FreecamSpeed",
+                      "label": "Freecam Move Speed",
+                      "min": 0.1,
+                      "max": 20,
+                      "def": 1,
+                      "dec": 1,
+                      "suffix": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Misc",
+      "icon": "Compass",
+      "pages": [
+        {
+          "name": "Misc",
+          "left": [
+            {
+              "title": "Optimization",
+              "icon": "Gauge",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "PerformanceMode",
+                  "label": "Performance Mode",
+                  "def": false
+                },
+                {
+                  "t": "input",
+                  "id": "UTILS_FPSCap",
+                  "label": "FPS Cap",
+                  "def": "60",
+                  "ph": "Enter target FPS"
+                },
+                {
+                  "t": "toggle",
+                  "id": "CAM_HideMap",
+                  "label": "Hide Map",
+                  "def": false
+                },
+                {
+                  "t": "toggle",
+                  "id": "CAM_HideSelf",
+                  "label": "Hide My Character",
+                  "def": false
+                },
+                {
+                  "t": "toggle",
+                  "id": "CAM_HideOthers",
+                  "label": "Hide Other Players",
+                  "def": false
+                },
+                {
+                  "t": "toggle",
+                  "id": "CAM_No3D",
+                  "label": "Disable 3D Rendering",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "CAM_No3D",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "CAM_RenderBackground",
+                      "label": "Render Background",
+                      "values": [
+                        "White",
+                        "Black",
+                        "Dark Grey"
+                      ],
+                      "def": "White"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Scene Lighting",
+              "icon": "Palette",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "ENV_Ambient",
+                  "label": "Custom Ambient",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "ENV_Ambient",
+                  "items": [
+                    {
+                      "t": "color",
+                      "id": "ENV_AmbientColor",
+                      "label": "Ambient Color",
+                      "def": "#808080"
+                    }
+                  ]
+                },
+                {
+                  "t": "toggle",
+                  "id": "ENV_TimeLock",
+                  "label": "Custom Time of Day",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "ENV_TimeLock",
+                  "items": [
+                    {
+                      "t": "slider",
+                      "id": "ENV_Time",
+                      "label": "Time of Day",
+                      "min": 0,
+                      "max": 24,
+                      "def": 12,
+                      "dec": 2,
+                      "suffix": "h"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Player View",
+              "icon": "Binoculars",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "dropdown",
+                  "id": "SpectateTarget",
+                  "label": "Select Player",
+                  "values": [
+                    "Loaded in game"
+                  ],
+                  "def": "Loaded in game"
+                },
+                {
+                  "t": "toggle",
+                  "id": "SpectateEnabled",
+                  "label": "Spectate Player",
+                  "def": false
+                },
+                {
+                  "t": "toggle",
+                  "id": "SpectateClick",
+                  "label": "Click Names To Spectate",
+                  "def": true
+                }
+              ]
+            },
+            {
+              "title": "Alert",
+              "icon": "BellRing",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "AlertEnabled",
+                  "label": "Alert",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "AlertEnabled",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "AlertTypes",
+                      "label": "Alerts",
+                      "values": [
+                        "Staff",
+                        "Staff Joined",
+                        "Low HP",
+                        "Downed",
+                        "Job Phase",
+                        "Crew Kick Vote",
+                        "Betrayal Offer",
+                        "Boss",
+                        "Raid Defense",
+                        "Dogtown",
+                        "MaxTac",
+                        "Psycho Episode",
+                        "Raider Joined",
+                        "Born Trait",
+                        "Crewmate Downed"
+                      ],
+                      "multi": true,
+                      "def": [
+                        "Staff"
+                      ]
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "AlertSound",
+                      "label": "Sound",
+                      "def": true
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "LeaveOnModToggle",
+                      "label": "Leave If Staff Joins",
+                      "def": false
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "SV_StaffAction",
+                      "label": "Staff Action",
+                      "values": [
+                        "Kick",
+                        "Server Hop"
+                      ],
+                      "def": "Kick"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "SV_StaffAlsoCount",
+                      "label": "Also Count As Staff",
+                      "values": [
+                        "Testers"
+                      ],
+                      "multi": true,
+                      "def": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Webhook",
+              "icon": "Send",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_WebhookEnabled",
+                  "label": "Webhook",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cp_WebhookEnabled",
+                  "items": [
+                    {
+                      "t": "input",
+                      "id": "cp_WebhookUrl",
+                      "label": "Webhook URL",
+                      "def": "",
+                      "ph": "https://discord.com/api/webhooks/..."
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_WebhookEvents",
+                      "label": "Send On",
+                      "values": [
+                        "Job Completed",
+                        "Job Failed",
+                        "Crew Wiped",
+                        "Born Trait",
+                        "Psycho Token"
+                      ],
+                      "multi": true,
+                      "def": [
+                        "Job Failed",
+                        "Psycho Token",
+                        "Job Completed",
+                        "Crew Wiped"
+                      ]
+                    },
+                    {
+                      "t": "input",
+                      "id": "cp_WebhookPing",
+                      "label": "Ping User",
+                      "def": "",
+                      "ph": "your Discord user id"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "cp_WebhookDrops",
+                      "label": "Drops Shown",
+                      "values": [
+                        "Cash",
+                        "Health Stim",
+                        "Medkit",
+                        "Ammo",
+                        "Legendary Chrome"
+                      ],
+                      "multi": true,
+                      "def": []
+                    },
+                    {
+                      "t": "button",
+                      "label": "Send Test Message"
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Hide Bodies",
+              "icon": "Ghost",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_HideBodies",
+                  "label": "Hide Bodies",
+                  "def": false
+                }
+              ]
+            },
+            {
+              "title": "Hit Sound",
+              "icon": "Volume2",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_HitSound",
+                  "label": "Hit Sound",
+                  "def": false
+                },
+                {
+                  "t": "dropdown",
+                  "id": "cp_HitSoundPick",
+                  "label": "Hit Sound",
+                  "values": [
+                    "Neverlose",
+                    "Skeet",
+                    "Rust",
+                    "Bameware",
+                    "Bell",
+                    "Bubble",
+                    "Pick",
+                    "Pop",
+                    "TF2",
+                    "Minecraft",
+                    "CoD"
+                  ],
+                  "def": "Neverlose"
+                },
+                {
+                  "t": "slider",
+                  "id": "cp_HitSoundVolume",
+                  "label": "Hit Volume",
+                  "min": 0.1,
+                  "max": 3,
+                  "def": 1,
+                  "dec": 1
+                },
+                {
+                  "t": "toggle",
+                  "id": "cp_ShotSound",
+                  "label": "Shot Sound",
+                  "def": false
+                },
+                {
+                  "t": "dropdown",
+                  "id": "cp_ShotSoundPick",
+                  "label": "Shot Sound",
+                  "values": [
+                    "Pistol"
+                  ],
+                  "def": "Pistol"
+                },
+                {
+                  "t": "slider",
+                  "id": "cp_ShotSoundVolume",
+                  "label": "Shot Volume",
+                  "min": 0.1,
+                  "max": 3,
+                  "def": 1,
+                  "dec": 1
+                }
+              ]
+            }
+          ],
+          "right": [
+            {
+              "title": "Server Travel",
+              "icon": "Route",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "dropdown",
+                  "id": "SERVER_Filter",
+                  "label": "Filter",
+                  "values": [
+                    "Lowest Players",
+                    "Lowest Ping",
+                    "Random"
+                  ],
+                  "def": "Lowest Ping"
+                },
+                {
+                  "t": "dropdown",
+                  "id": "SV_Region",
+                  "label": "Region",
+                  "values": [
+                    "Any Region",
+                    "NA-WEST",
+                    "NA-CENTRAL",
+                    "NA-EAST",
+                    "SA",
+                    "EU",
+                    "AF",
+                    "AS",
+                    "OCE"
+                  ],
+                  "def": "Any Region"
+                },
+                {
+                  "t": "slider",
+                  "id": "SERVER_MaxPlayers",
+                  "label": "Max Player Count",
+                  "min": 1,
+                  "max": 50,
+                  "def": 20
+                },
+                {
+                  "t": "slider",
+                  "id": "SERVER_MaxPing",
+                  "label": "Max Ping (ms)",
+                  "min": 1,
+                  "max": 1000,
+                  "def": 200
+                },
+                {
+                  "t": "button",
+                  "label": "Server Hop Once"
+                },
+                {
+                  "t": "button",
+                  "label": "Rejoin"
+                },
+                {
+                  "t": "toggle",
+                  "id": "SERVER_AutoHop",
+                  "label": "Enable Auto Hop",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "SERVER_AutoHop",
+                  "items": [
+                    {
+                      "t": "slider",
+                      "id": "SERVER_AutoHopInterval",
+                      "label": "Auto Hop Interval (s)",
+                      "min": 1,
+                      "max": 600,
+                      "def": 60,
+                      "suffix": "s"
+                    }
+                  ]
+                },
+                {
+                  "t": "button",
+                  "label": "Forget Servers I've Been To"
+                }
+              ]
+            },
+            {
+              "title": "Privacy",
+              "icon": "VenetianMask",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "streamer_mode_toggle",
+                  "label": "Enable Streamer Mode",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "streamer_mode_toggle",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "streamer_mode_options",
+                      "label": "Affects",
+                      "values": [
+                        "Hide Own Name",
+                        "Hide Others Names",
+                        "Hide Own Skin",
+                        "Hide Others Skins"
+                      ],
+                      "multi": true,
+                      "def": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Chat History",
+              "icon": "NotebookPen",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "CL_Enabled",
+                  "label": "Chat Logger",
+                  "def": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Teleport",
+          "left": [
+            {
+              "title": "NPCs",
+              "icon": "Users",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "dropdown",
+                  "id": "cp_TpNpc",
+                  "label": "NPC",
+                  "values": [
+                    "David",
+                    "Rebecca",
+                    "MikeyKanto",
+                    "D (David)"
+                  ],
+                  "def": "David"
+                },
+                {
+                  "t": "button",
+                  "label": "Go To NPC"
+                }
+              ]
+            }
+          ],
+          "right": [
+            {
+              "title": "Job",
+              "icon": "Crosshair",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "button",
+                  "label": "Go To Objective"
+                },
+                {
+                  "t": "button",
+                  "label": "Go To Extraction"
+                },
+                {
+                  "t": "dropdown",
+                  "id": "cp_TpCrewmate",
+                  "label": "Crewmate",
+                  "values": [
+                    "Loaded in game"
+                  ],
+                  "def": "Loaded in game"
+                },
+                {
+                  "t": "button",
+                  "label": "Go To Crewmate"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UI Settings",
+      "icon": "SlidersHorizontal",
+      "pinned": true,
+      "left": [
+        {
+          "title": "Hub Preferences",
+          "icon": "SlidersHorizontal",
+          "items": [
+            {
+              "t": "toggle",
+              "id": "Menu_AutoShow",
+              "label": "Auto Show UI On Load",
+              "def": true
+            },
+            {
+              "t": "toggle",
+              "id": "Menu_HideLoading",
+              "label": "Hide Loading Screen",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "Menu_CustomCursor",
+              "label": "Custom Cursor",
+              "def": true
+            },
+            {
+              "t": "toggle",
+              "id": "Menu_AutoExecute",
+              "label": "Auto Execute",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "KeybindMenuOpen",
+              "label": "Open Keybind Menu",
+              "def": true
+            },
+            {
+              "t": "toggle",
+              "id": "WatermarkVisible",
+              "label": "Show Watermark",
+              "def": true
+            },
+            {
+              "t": "toggle",
+              "id": "SilentMode",
+              "label": "Silent Mode",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "CatVisible",
+              "label": "Show Cat",
+              "def": true
+            },
+            {
+              "t": "dropdown",
+              "id": "NotificationSide",
+              "label": "Notification Side",
+              "values": [
+                "Left",
+                "Right"
+              ],
+              "def": "Right"
+            },
+            {
+              "t": "dropdown",
+              "id": "DPIDropdown",
+              "label": "DPI Scale",
+              "values": [
+                "50%",
+                "75%",
+                "100%",
+                "125%",
+                "150%",
+                "175%",
+                "200%"
+              ],
+              "def": "100%"
+            },
+            {
+              "t": "divider"
+            },
+            {
+              "t": "input",
+              "id": "MenuKeybind",
+              "label": "Menu bind",
+              "def": "RightShift"
+            },
+            {
+              "t": "button",
+              "label": "Unload"
+            },
+            {
+              "t": "button",
+              "label": "Hard Reset Courage Hub"
+            }
+          ]
+        },
+        {
+          "title": "Themes",
+          "icon": "Palette",
+          "items": [
+            {
+              "t": "label",
+              "text": "This UI build has no selectable themes."
+            }
+          ]
+        },
+        {
+          "title": "Target Card",
+          "icon": "IdCard",
+          "items": [
+            {
+              "t": "toggle",
+              "id": "TargetCard",
+              "label": "Target Card",
+              "def": true
+            },
+            {
+              "t": "slider",
+              "id": "TargetCardScale",
+              "label": "Scale",
+              "min": 50,
+              "max": 200,
+              "def": 100,
+              "suffix": "%"
+            }
+          ]
+        }
+      ],
+      "right": [
+        {
+          "title": "Configuration",
+          "icon": "FolderCog",
+          "items": [
+            {
+              "t": "input",
+              "id": "SaveManager_ConfigName",
+              "label": "Config name",
+              "def": ""
+            },
+            {
+              "t": "button",
+              "label": "Create config"
+            },
+            {
+              "t": "divider"
+            },
+            {
+              "t": "dropdown",
+              "id": "SaveManager_ConfigList",
+              "label": "Config list",
+              "values": [
+                "Loaded in game"
+              ],
+              "def": "Loaded in game"
+            },
+            {
+              "t": "button",
+              "label": "Load config"
+            },
+            {
+              "t": "button",
+              "label": "Overwrite config"
+            },
+            {
+              "t": "button",
+              "label": "Delete config"
+            },
+            {
+              "t": "button",
+              "label": "Refresh list"
+            },
+            {
+              "t": "button",
+              "label": "Set as autoload"
+            },
+            {
+              "t": "button",
+              "label": "Reset autoload"
+            },
+            {
+              "t": "label",
+              "text": "Current autoload config: ..."
+            },
+            {
+              "t": "toggle",
+              "id": "SaveManager_AutoSave",
+              "label": "Auto Save Config",
+              "def": true
+            },
+            {
+              "t": "divider"
+            },
+            {
+              "t": "input",
+              "id": "SaveManager_JSON",
+              "label": "Config JSON",
+              "def": ""
+            },
+            {
+              "t": "button",
+              "label": "Import config"
+            },
+            {
+              "t": "button",
+              "label": "Export current config"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "icon": "User",
+      "left": [
+        {
+          "title": "Discord",
+          "icon": "MessageCircle",
+          "collapsed": true,
+          "items": [
+            {
+              "t": "label",
+              "text": "Discord: Not linked"
+            },
+            {
+              "t": "label",
+              "text": "License Key: None"
+            },
+            {
+              "t": "label",
+              "text": "Time Left: <font color=\"#fbbf24\">Unknown</font>"
+            },
+            {
+              "t": "label",
+              "text": "HWID: GetC••••••••Id()"
+            },
+            {
+              "t": "label",
+              "text": "User ID: 1"
+            },
+            {
+              "t": "label",
+              "text": "Executions: 1"
+            },
+            {
+              "t": "button",
+              "label": "Copy HWID"
+            }
+          ]
+        }
+      ],
+      "right": [
+        {
+          "title": "Roblox",
+          "icon": "Gamepad2",
+          "collapsed": true,
+          "items": [
+            {
+              "t": "label",
+              "text": "Name: LocalPlayer"
+            },
+            {
+              "t": "label",
+              "text": "Display Name: Player"
+            },
+            {
+              "t": "label",
+              "text": "User ID: 1"
+            },
+            {
+              "t": "label",
+              "text": "Account Age: 0 days"
+            },
+            {
+              "t": "label",
+              "text": "Premium: No"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -6,28 +6,40 @@
       "icon": "Sparkles",
       "pages": [
         {
-          "name": "Credits",
+          "name": "Home",
           "left": [
             {
-              "title": "About Lucid",
-              "icon": "BadgeInfo",
+              "title": "Welcome",
+              "icon": "Hand",
               "items": [
+                {
+                  "t": "label",
+                  "text": "Welcome back, Player"
+                },
+                {
+                  "t": "label",
+                  "text": "Discord: Not linked"
+                },
+                {
+                  "t": "label",
+                  "text": "Executor: Mock"
+                },
                 {
                   "t": "label",
                   "text": "Game: Demonfall"
                 },
                 {
                   "t": "label",
-                  "text": "Build ID __BUILD_ID__"
+                  "text": "Game Version: 0"
                 },
                 {
                   "t": "label",
-                  "text": "Executor: Mock"
+                  "text": "Build ID __BUILD_ID__"
                 }
               ]
             },
             {
-              "title": "Community",
+              "title": "Information",
               "icon": "Link2",
               "items": [
                 {
@@ -36,35 +48,113 @@
                 },
                 {
                   "t": "button",
-                  "label": "Script Page"
+                  "label": "Youtube"
                 },
                 {
                   "t": "button",
-                  "label": "Youtube"
+                  "label": "Script Page"
                 }
               ]
             }
           ],
           "right": [
             {
-              "title": "Release Notes",
+              "title": "Status",
+              "icon": "Activity",
+              "items": [
+                {
+                  "t": "label",
+                  "text": "Session: 0m 00s"
+                },
+                {
+                  "t": "label",
+                  "text": "FPS: -"
+                },
+                {
+                  "t": "label",
+                  "text": "Ping: -"
+                },
+                {
+                  "t": "label",
+                  "text": "Players: -"
+                }
+              ]
+            },
+            {
+              "title": "Changelogs",
               "icon": "NotebookTabs",
               "items": [
                 {
                   "t": "label",
-                  "text": "+ Rebuilt Demonfall on the Lucid template"
+                  "text": "+ Farm mobs, players, ores and flowers"
                 },
                 {
                   "t": "label",
-                  "text": "+ Automation: Farm and Settings sub tabs (mobs, players, trinkets, ores, flowers)"
+                  "text": "+ Auto trinkets and companions"
                 },
                 {
                   "t": "label",
-                  "text": "+ Auto Grip, abilities and pickups without VirtualInputManager"
+                  "text": "+ Auto critical and abilities"
                 },
                 {
                   "t": "label",
-                  "text": "+ Auto Spin Clan, Teleport tab, Aimbot, Mob and Trinket ESP"
+                  "text": "+ Player aimbot with FOV circle"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Auto spin clan"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Hitbox expander"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Teleports and coordinates"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Mob and trinket ESP"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Fly, speed and jump boosts"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Anti void, no clip and anti AFK"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Freecam, third person and FOV"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Fullbright, no fog and X-ray"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Player ESP with boxes and health"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Performance mode and FPS cap"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Moderator alerts with sound"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Spectate and server hop"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Themes and saved configs"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Live ping and FPS display"
                 }
               ]
             }
@@ -81,94 +171,106 @@
           "left": [
             {
               "title": "Auto Farm",
-              "tabs": [
+              "icon": "Swords",
+              "collapsed": true,
+              "items": [
                 {
-                  "name": "Mobs",
+                  "t": "toggle",
+                  "id": "demonfall_AutoFarmMobs",
+                  "label": "Auto Farm",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "demonfall_AutoFarmMobs",
                   "items": [
-                    {
-                      "t": "toggle",
-                      "id": "demonfall_AutoFarmMobs",
-                      "label": "Auto Farm",
-                      "def": false
-                    },
                     {
                       "t": "dropdown",
                       "id": "demonfall_Mobs",
-                      "label": "Select Mob",
+                      "label": "Mobs",
                       "values": [
                         "Nearest"
                       ],
                       "multi": true,
                       "def": []
-                    },
-                    {
-                      "t": "button",
-                      "label": "Refresh Mob List"
-                    },
-                    {
-                      "t": "label",
-                      "text": "Idle"
                     }
                   ]
                 },
                 {
-                  "name": "Players",
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Farm Players",
+              "icon": "Users",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "demonfall_AutoFarmPlayers",
+                  "label": "Auto Farm Players",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "demonfall_AutoFarmPlayers",
                   "items": [
-                    {
-                      "t": "toggle",
-                      "id": "demonfall_AutoFarmPlayers",
-                      "label": "Auto Farm Player",
-                      "def": false
-                    },
                     {
                       "t": "dropdown",
                       "id": "demonfall_FarmPlayers",
-                      "label": "Select Players",
+                      "label": "Players",
                       "values": [
                         "Loaded in game"
                       ],
                       "multi": true,
                       "def": []
-                    },
-                    {
-                      "t": "button",
-                      "label": "Refresh Player List"
                     }
                   ]
                 }
               ]
-            }
-          ],
-          "right": [
+            },
             {
-              "title": "Gathering",
-              "tabs": [
+              "title": "Auto Trinkets",
+              "icon": "Gem",
+              "collapsed": true,
+              "items": [
                 {
-                  "name": "Trinkets",
-                  "items": [
-                    {
-                      "t": "toggle",
-                      "id": "demonfall_AutoFarmTrinkets",
-                      "label": "Auto Farm Trinkets",
-                      "def": false
-                    },
-                    {
-                      "t": "label",
-                      "text": "Idle"
-                    },
-                    {
-                      "t": "label",
-                      "text": "Collected: 0"
-                    }
-                  ]
+                  "t": "toggle",
+                  "id": "demonfall_AutoFarmTrinkets",
+                  "label": "Auto Trinkets",
+                  "def": false
                 },
                 {
-                  "name": "Ores",
+                  "t": "label",
+                  "text": "Idle"
+                },
+                {
+                  "t": "label",
+                  "text": "Collected: 0"
+                }
+              ]
+            },
+            {
+              "title": "Auto Ores",
+              "icon": "Pickaxe",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "demonfall_AutoFarmOres",
+                  "label": "Auto Ores",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "demonfall_AutoFarmOres",
                   "items": [
                     {
                       "t": "dropdown",
                       "id": "demonfall_Ores",
-                      "label": "Select Ores",
+                      "label": "Ores",
                       "values": [
                         "Sun Ore",
                         "Iron Ore"
@@ -178,35 +280,39 @@
                     },
                     {
                       "t": "button",
-                      "label": "Refresh Ore List"
-                    },
-                    {
-                      "t": "button",
-                      "label": "TP To Pickaxe"
-                    },
-                    {
-                      "t": "toggle",
-                      "id": "demonfall_AutoFarmOres",
-                      "label": "Auto Farm Ores",
-                      "def": false
-                    },
-                    {
-                      "t": "label",
-                      "text": "Idle"
-                    },
-                    {
-                      "t": "label",
-                      "text": "Mined: 0"
+                      "label": "Teleport To Pickaxe"
                     }
                   ]
                 },
                 {
-                  "name": "Flowers",
+                  "t": "label",
+                  "text": "Idle"
+                },
+                {
+                  "t": "label",
+                  "text": "Mined: 0"
+                }
+              ]
+            },
+            {
+              "title": "Auto Flowers",
+              "icon": "Flower",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "demonfall_AutoFarmFlowers",
+                  "label": "Auto Flowers",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "demonfall_AutoFarmFlowers",
                   "items": [
                     {
                       "t": "dropdown",
                       "id": "demonfall_Flowers",
-                      "label": "Select Flowers",
+                      "label": "Flowers",
                       "values": [
                         "Flower 1",
                         "Flower 2",
@@ -214,26 +320,21 @@
                       ],
                       "multi": true,
                       "def": []
-                    },
-                    {
-                      "t": "toggle",
-                      "id": "demonfall_AutoFarmFlowers",
-                      "label": "Auto Farm Flowers",
-                      "def": false
-                    },
-                    {
-                      "t": "label",
-                      "text": "Idle"
-                    },
-                    {
-                      "t": "label",
-                      "text": "Collected: 0"
                     }
                   ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                },
+                {
+                  "t": "label",
+                  "text": "Collected: 0"
                 }
               ]
             }
-          ]
+          ],
+          "right": []
         },
         {
           "name": "Settings",
@@ -314,11 +415,18 @@
                       ]
                     }
                   ]
-                },
+                }
+              ]
+            },
+            {
+              "title": "Weapon",
+              "icon": "Sword",
+              "collapsed": true,
+              "items": [
                 {
                   "t": "dropdown",
                   "id": "demonfall_Weapon",
-                  "label": "Select Weapon",
+                  "label": "Weapon",
                   "values": [
                     "Combat",
                     "Katana",
@@ -395,9 +503,7 @@
                   "text": "Idle"
                 }
               ]
-            }
-          ],
-          "right": [
+            },
             {
               "title": "Combat Helpers",
               "icon": "Swords",
@@ -416,7 +522,7 @@
                     {
                       "t": "dropdown",
                       "id": "demonfall_Abilities",
-                      "label": "Select Abilities",
+                      "label": "Abilities",
                       "values": [
                         "1",
                         "2",
@@ -488,219 +594,9 @@
                 }
               ]
             }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Teleport",
-      "icon": "MapPin",
-      "pages": [
-        {
-          "name": "Teleport",
-          "left": [
-            {
-              "title": "Zones",
-              "icon": "Map",
-              "collapsed": true,
-              "items": [
-                {
-                  "t": "dropdown",
-                  "id": "demonfall_TpZone",
-                  "label": "Zone",
-                  "values": [
-                    "None"
-                  ],
-                  "def": "None"
-                },
-                {
-                  "t": "button",
-                  "label": "Refresh List"
-                },
-                {
-                  "t": "button",
-                  "label": "Teleport"
-                }
-              ]
-            },
-            {
-              "title": "Trinkets",
-              "icon": "Gem",
-              "collapsed": true,
-              "items": [
-                {
-                  "t": "dropdown",
-                  "id": "demonfall_TpTrinket",
-                  "label": "Trinket",
-                  "values": [
-                    "None"
-                  ],
-                  "def": "None"
-                },
-                {
-                  "t": "button",
-                  "label": "Refresh List"
-                },
-                {
-                  "t": "button",
-                  "label": "Teleport"
-                }
-              ]
-            },
-            {
-              "title": "Coordinates",
-              "icon": "Crosshair",
-              "collapsed": true,
-              "items": [
-                {
-                  "t": "input",
-                  "id": "demonfall_Coordinates",
-                  "label": "Coordinates",
-                  "def": "",
-                  "ph": "X, Y, Z"
-                },
-                {
-                  "t": "button",
-                  "label": "Tween To"
-                },
-                {
-                  "t": "button",
-                  "label": "Copy Position"
-                }
-              ]
-            }
           ],
-          "right": [
-            {
-              "title": "NPCs",
-              "icon": "Users",
-              "collapsed": true,
-              "items": [
-                {
-                  "t": "dropdown",
-                  "id": "demonfall_TpNpc",
-                  "label": "NPC",
-                  "values": [
-                    "Barry",
-                    "Peaker",
-                    "Merchant",
-                    "Soup Boy",
-                    "Grimm",
-                    "Okuyia Tavern",
-                    "Esnor",
-                    "Joro",
-                    "Ronoa",
-                    "Ichiru",
-                    "Freddie",
-                    "Guto",
-                    "Merchant [2]",
-                    "Hayakawa Tavern",
-                    "Black Merchant",
-                    "Poker",
-                    "Soup Man",
-                    "Hayaka",
-                    "Garry",
-                    "Miner",
-                    "Kalil",
-                    "Exam",
-                    "Exam [2]",
-                    "Makio",
-                    "Inosuke",
-                    "Shinazugawa",
-                    "Kamakura Tavern",
-                    "Tronld",
-                    "Margaret",
-                    "Manow",
-                    "Hadam",
-                    "Kitomara",
-                    "Ubuyashiki",
-                    "Bob",
-                    "Corps Tavern",
-                    "Shinobu",
-                    "Marrone",
-                    "Usso",
-                    "Urokodaki",
-                    "Tanjiro",
-                    "Hinatsuru",
-                    "Iguro",
-                    "Mitsuri",
-                    "Tokito",
-                    "Shoga",
-                    "Mai",
-                    "Polnareff",
-                    "Romeo",
-                    "Ney",
-                    "Murata",
-                    "Jarb",
-                    "Gyoumei",
-                    "Kaito",
-                    "Jako",
-                    "John",
-                    "Soup Corps",
-                    "Tsuyuri",
-                    "Uzui",
-                    "Swag Corp",
-                    "Suma",
-                    "Akaza",
-                    "Uncle Kohon"
-                  ],
-                  "def": "Barry"
-                },
-                {
-                  "t": "button",
-                  "label": "Refresh List"
-                },
-                {
-                  "t": "button",
-                  "label": "Teleport"
-                }
-              ]
-            },
-            {
-              "title": "Trainers",
-              "icon": "Dumbbell",
-              "collapsed": true,
-              "items": [
-                {
-                  "t": "dropdown",
-                  "id": "demonfall_TpTrainer",
-                  "label": "Trainer",
-                  "values": [
-                    "Flower Breathing",
-                    "Flame Breathing",
-                    "Insect Breathing",
-                    "Love Breathing",
-                    "Mist Breathing",
-                    "Moon Breathing",
-                    "Snake Breathing",
-                    "Sound Breathing",
-                    "Stone Breathing",
-                    "Sun Breathing",
-                    "Thunder Breathing",
-                    "Water Breathing",
-                    "Wind Breathing",
-                    "Beast Breathing"
-                  ],
-                  "def": "Flower Breathing"
-                },
-                {
-                  "t": "button",
-                  "label": "Refresh List"
-                },
-                {
-                  "t": "button",
-                  "label": "Teleport"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Clans",
-      "icon": "Users",
-      "pages": [
+          "right": []
+        },
         {
           "name": "Clans",
           "left": [
@@ -772,6 +668,154 @@
                   "id": "demonfall_AutoSpinClan",
                   "label": "Auto Spin Clan",
                   "def": false
+                }
+              ]
+            }
+          ],
+          "right": []
+        }
+      ]
+    },
+    {
+      "name": "Combat",
+      "icon": "Swords",
+      "pages": [
+        {
+          "name": "Aimbot",
+          "left": [
+            {
+              "title": "Aimbot",
+              "icon": "Crosshair",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "demonfall_Aimbot",
+                  "label": "Aimbot",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "demonfall_Aimbot",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "demonfall_AimbotMode",
+                      "label": "Aimbot Mode",
+                      "values": [
+                        "Toggle",
+                        "Hold",
+                        "Always"
+                      ],
+                      "def": "Toggle"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "demonfall_AimbotMethod",
+                      "label": "Aimbot Method",
+                      "values": [
+                        "Camera",
+                        "mousemoverel"
+                      ],
+                      "def": "Camera"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "demonfall_AimPart",
+                      "label": "Aim Part",
+                      "values": [
+                        "Head",
+                        "Torso",
+                        "Random"
+                      ],
+                      "def": "Head"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "demonfall_AimbotKey",
+                      "label": "Aim Key",
+                      "values": [
+                        "Right Click",
+                        "Left Click",
+                        "E",
+                        "Q",
+                        "F",
+                        "X",
+                        "Z"
+                      ],
+                      "def": "Right Click"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "demonfall_AimbotVis",
+                      "label": "Visible Only",
+                      "def": false
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "demonfall_AimbotTeamCheck",
+                      "label": "Team Check",
+                      "def": false
+                    },
+                    {
+                      "t": "slider",
+                      "id": "demonfall_AimbotSens",
+                      "label": "Sensitivity",
+                      "min": 0.1,
+                      "max": 5,
+                      "def": 1,
+                      "dec": 2
+                    },
+                    {
+                      "t": "slider",
+                      "id": "demonfall_AimbotXOff",
+                      "label": "X Offset",
+                      "min": -300,
+                      "max": 300,
+                      "def": 0
+                    },
+                    {
+                      "t": "slider",
+                      "id": "demonfall_AimbotYOff",
+                      "label": "Y Offset",
+                      "min": -300,
+                      "max": 300,
+                      "def": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "FOV Circle",
+              "icon": "CircleDot",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "demonfall_ShowFOV",
+                  "label": "Show FOV Circle",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "demonfall_ShowFOV",
+                  "items": [
+                    {
+                      "t": "slider",
+                      "id": "demonfall_AimbotFOV",
+                      "label": "FOV Size",
+                      "min": 1,
+                      "max": 360,
+                      "def": 45
+                    },
+                    {
+                      "t": "color",
+                      "id": "demonfall_FOVColor",
+                      "label": "FOV Color",
+                      "def": "#ffffff"
+                    }
+                  ]
                 }
               ]
             }
@@ -1170,12 +1214,13 @@
                     },
                     {
                       "t": "dropdown",
-                      "id": "Players_OnlyTarget",
-                      "label": "Only Show This Player",
+                      "id": "Players_Show",
+                      "label": "Show Players",
                       "values": [
-                        "Everyone"
+                        "Loaded in game"
                       ],
-                      "def": "Everyone"
+                      "multi": true,
+                      "def": []
                     },
                     {
                       "t": "toggle",
@@ -1237,6 +1282,21 @@
                       "label": "Distance",
                       "def": false,
                       "color": "#ffffff"
+                    },
+                    {
+                      "t": "dep",
+                      "on": "Players_Distance",
+                      "items": [
+                        {
+                          "t": "slider",
+                          "id": "Players_MaxDistance",
+                          "label": "Max Distance",
+                          "min": 50,
+                          "max": 10000,
+                          "def": 5000,
+                          "suffix": "studs"
+                        }
+                      ]
                     },
                     {
                       "t": "toggle",
@@ -1310,6 +1370,16 @@
                   "on": "Trinkets_Enable",
                   "items": [
                     {
+                      "t": "dropdown",
+                      "id": "Trinkets_Show",
+                      "label": "Show",
+                      "values": [
+                        "Loaded in game"
+                      ],
+                      "multi": true,
+                      "def": []
+                    },
+                    {
                       "t": "toggle",
                       "id": "Trinkets_Name",
                       "label": "Name",
@@ -1329,6 +1399,21 @@
                       "label": "Distance",
                       "def": true,
                       "color": "#ffffff"
+                    },
+                    {
+                      "t": "dep",
+                      "on": "Trinkets_Distance",
+                      "items": [
+                        {
+                          "t": "slider",
+                          "id": "Trinkets_MaxDistance",
+                          "label": "Max Distance",
+                          "min": 50,
+                          "max": 10000,
+                          "def": 5000,
+                          "suffix": "studs"
+                        }
+                      ]
                     },
                     {
                       "t": "toggle",
@@ -1424,6 +1509,16 @@
                   "on": "Mobs_Enable",
                   "items": [
                     {
+                      "t": "dropdown",
+                      "id": "Mobs_Show",
+                      "label": "Show",
+                      "values": [
+                        "Loaded in game"
+                      ],
+                      "multi": true,
+                      "def": []
+                    },
+                    {
                       "t": "toggle",
                       "id": "Mobs_Box",
                       "label": "Box",
@@ -1483,6 +1578,21 @@
                       "label": "Distance",
                       "def": true,
                       "color": "#ffffff"
+                    },
+                    {
+                      "t": "dep",
+                      "on": "Mobs_Distance",
+                      "items": [
+                        {
+                          "t": "slider",
+                          "id": "Mobs_MaxDistance",
+                          "label": "Max Distance",
+                          "min": 50,
+                          "max": 10000,
+                          "def": 5000,
+                          "suffix": "studs"
+                        }
+                      ]
                     },
                     {
                       "t": "toggle",
@@ -1713,155 +1823,6 @@
       ]
     },
     {
-      "name": "Aimbot",
-      "icon": "Swords",
-      "pages": [
-        {
-          "name": "Aimbot",
-          "left": [
-            {
-              "title": "Player Aimbot",
-              "icon": "Crosshair",
-              "collapsed": true,
-              "items": [
-                {
-                  "t": "toggle",
-                  "id": "demonfall_Aimbot",
-                  "label": "Enable Aimbot",
-                  "def": false
-                },
-                {
-                  "t": "dep",
-                  "on": "demonfall_Aimbot",
-                  "items": [
-                    {
-                      "t": "dropdown",
-                      "id": "demonfall_AimbotMode",
-                      "label": "Aimbot Mode",
-                      "values": [
-                        "Toggle",
-                        "Hold",
-                        "Always"
-                      ],
-                      "def": "Toggle"
-                    },
-                    {
-                      "t": "dropdown",
-                      "id": "demonfall_AimbotMethod",
-                      "label": "Aimbot Method",
-                      "values": [
-                        "Camera",
-                        "mousemoverel"
-                      ],
-                      "def": "Camera"
-                    },
-                    {
-                      "t": "dropdown",
-                      "id": "demonfall_AimPart",
-                      "label": "Aim Part",
-                      "values": [
-                        "Head",
-                        "Torso",
-                        "Random"
-                      ],
-                      "def": "Head"
-                    },
-                    {
-                      "t": "dropdown",
-                      "id": "demonfall_AimbotKey",
-                      "label": "Aim Key",
-                      "values": [
-                        "Right Click",
-                        "Left Click",
-                        "E",
-                        "Q",
-                        "F",
-                        "X",
-                        "Z"
-                      ],
-                      "def": "Right Click"
-                    },
-                    {
-                      "t": "toggle",
-                      "id": "demonfall_AimbotVis",
-                      "label": "Visible Only",
-                      "def": false
-                    },
-                    {
-                      "t": "toggle",
-                      "id": "demonfall_AimbotTeamCheck",
-                      "label": "Team Check",
-                      "def": false
-                    },
-                    {
-                      "t": "slider",
-                      "id": "demonfall_AimbotSens",
-                      "label": "Sensitivity",
-                      "min": 0.1,
-                      "max": 5,
-                      "def": 1,
-                      "dec": 2
-                    },
-                    {
-                      "t": "slider",
-                      "id": "demonfall_AimbotXOff",
-                      "label": "X Offset",
-                      "min": -300,
-                      "max": 300,
-                      "def": 0
-                    },
-                    {
-                      "t": "slider",
-                      "id": "demonfall_AimbotYOff",
-                      "label": "Y Offset",
-                      "min": -300,
-                      "max": 300,
-                      "def": 0
-                    }
-                  ]
-                }
-              ]
-            }
-          ],
-          "right": [
-            {
-              "title": "FOV Circle",
-              "icon": "CircleDot",
-              "collapsed": true,
-              "items": [
-                {
-                  "t": "toggle",
-                  "id": "demonfall_ShowFOV",
-                  "label": "Show FOV Circle",
-                  "def": false
-                },
-                {
-                  "t": "dep",
-                  "on": "demonfall_ShowFOV",
-                  "items": [
-                    {
-                      "t": "slider",
-                      "id": "demonfall_AimbotFOV",
-                      "label": "FOV Size",
-                      "min": 1,
-                      "max": 360,
-                      "def": 45
-                    },
-                    {
-                      "t": "color",
-                      "id": "demonfall_FOVColor",
-                      "label": "FOV Color",
-                      "def": "#ffffff"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Misc",
       "icon": "Compass",
       "pages": [
@@ -1911,15 +1872,21 @@
                   "def": false
                 },
                 {
-                  "t": "dropdown",
-                  "id": "CAM_RenderBackground",
-                  "label": "Render Background",
-                  "values": [
-                    "White",
-                    "Black",
-                    "Dark Grey"
-                  ],
-                  "def": "White"
+                  "t": "dep",
+                  "on": "CAM_No3D",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "CAM_RenderBackground",
+                      "label": "Render Background",
+                      "values": [
+                        "White",
+                        "Black",
+                        "Dark Grey"
+                      ],
+                      "def": "White"
+                    }
+                  ]
                 }
               ]
             },
@@ -1985,14 +1952,16 @@
                   "def": "Loaded in game"
                 },
                 {
-                  "t": "button",
-                  "label": "Refresh Players"
-                },
-                {
                   "t": "toggle",
                   "id": "SpectateEnabled",
                   "label": "Spectate Player",
                   "def": false
+                },
+                {
+                  "t": "toggle",
+                  "id": "SpectateClick",
+                  "label": "Click Names To Spectate",
+                  "def": true
                 }
               ]
             },
@@ -2001,20 +1970,6 @@
               "icon": "BellRing",
               "collapsed": true,
               "items": [
-                {
-                  "t": "dropdown",
-                  "id": "AlertTypes",
-                  "label": "Alerts",
-                  "values": [
-                    "Moderators",
-                    "Clan Found",
-                    "Nearby Player"
-                  ],
-                  "multi": true,
-                  "def": [
-                    "Moderators"
-                  ]
-                },
                 {
                   "t": "toggle",
                   "id": "AlertEnabled",
@@ -2026,6 +1981,20 @@
                   "on": "AlertEnabled",
                   "items": [
                     {
+                      "t": "dropdown",
+                      "id": "AlertTypes",
+                      "label": "Alerts",
+                      "values": [
+                        "Staff",
+                        "Clan Found",
+                        "Nearby Player"
+                      ],
+                      "multi": true,
+                      "def": [
+                        "Staff"
+                      ]
+                    },
+                    {
                       "t": "toggle",
                       "id": "AlertSound",
                       "label": "Sound",
@@ -2034,22 +2003,28 @@
                     {
                       "t": "toggle",
                       "id": "LeaveOnModToggle",
-                      "label": "Leave If Mod Joins",
+                      "label": "Leave If Staff Joins",
                       "def": false
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "SV_StaffAction",
+                      "label": "Staff Action",
+                      "values": [
+                        "Kick",
+                        "Server Hop"
+                      ],
+                      "def": "Kick"
                     },
                     {
                       "t": "dropdown",
                       "id": "SV_StaffAlsoCount",
                       "label": "Also Count As Staff",
                       "values": [
-                        "Content Creators",
-                        "Partners",
-                        "Early Access"
+                        "Testers"
                       ],
                       "multi": true,
-                      "def": [
-                        "Partners"
-                      ]
+                      "def": []
                     }
                   ]
                 }
@@ -2216,16 +2191,176 @@
           ]
         },
         {
-          "name": "Webhook",
+          "name": "Teleport",
           "left": [
             {
-              "title": "Discord Webhook",
-              "icon": "Webhook",
+              "title": "Teleport",
+              "icon": "MapPin",
               "collapsed": true,
               "items": [
                 {
-                  "t": "label",
-                  "text": "The webhook is not set up for this build yet."
+                  "t": "dropdown",
+                  "id": "demonfall_TpZone",
+                  "label": "Zone",
+                  "values": [
+                    "None"
+                  ],
+                  "def": "None"
+                },
+                {
+                  "t": "button",
+                  "label": "Teleport To Zone"
+                },
+                {
+                  "t": "divider"
+                },
+                {
+                  "t": "dropdown",
+                  "id": "demonfall_TpNpc",
+                  "label": "NPC",
+                  "values": [
+                    "Barry",
+                    "Peaker",
+                    "Merchant",
+                    "Soup Boy",
+                    "Grimm",
+                    "Okuyia Tavern",
+                    "Esnor",
+                    "Joro",
+                    "Ronoa",
+                    "Ichiru",
+                    "Freddie",
+                    "Guto",
+                    "Merchant [2]",
+                    "Hayakawa Tavern",
+                    "Black Merchant",
+                    "Poker",
+                    "Soup Man",
+                    "Hayaka",
+                    "Garry",
+                    "Miner",
+                    "Kalil",
+                    "Exam",
+                    "Exam [2]",
+                    "Makio",
+                    "Inosuke",
+                    "Shinazugawa",
+                    "Kamakura Tavern",
+                    "Tronld",
+                    "Margaret",
+                    "Manow",
+                    "Hadam",
+                    "Kitomara",
+                    "Ubuyashiki",
+                    "Bob",
+                    "Corps Tavern",
+                    "Shinobu",
+                    "Marrone",
+                    "Usso",
+                    "Urokodaki",
+                    "Tanjiro",
+                    "Hinatsuru",
+                    "Iguro",
+                    "Mitsuri",
+                    "Tokito",
+                    "Shoga",
+                    "Mai",
+                    "Polnareff",
+                    "Romeo",
+                    "Ney",
+                    "Murata",
+                    "Jarb",
+                    "Gyoumei",
+                    "Kaito",
+                    "Jako",
+                    "John",
+                    "Soup Corps",
+                    "Tsuyuri",
+                    "Uzui",
+                    "Swag Corp",
+                    "Suma",
+                    "Akaza",
+                    "Uncle Kohon"
+                  ],
+                  "def": "Barry"
+                },
+                {
+                  "t": "button",
+                  "label": "Teleport To NPC"
+                },
+                {
+                  "t": "divider"
+                },
+                {
+                  "t": "dropdown",
+                  "id": "demonfall_TpTrinket",
+                  "label": "Trinket",
+                  "values": [
+                    "None"
+                  ],
+                  "def": "None"
+                },
+                {
+                  "t": "button",
+                  "label": "Teleport To Trinket"
+                },
+                {
+                  "t": "divider"
+                },
+                {
+                  "t": "dropdown",
+                  "id": "demonfall_TpTrainer",
+                  "label": "Trainer",
+                  "values": [
+                    "Flower Breathing",
+                    "Flame Breathing",
+                    "Insect Breathing",
+                    "Love Breathing",
+                    "Mist Breathing",
+                    "Moon Breathing",
+                    "Snake Breathing",
+                    "Sound Breathing",
+                    "Stone Breathing",
+                    "Sun Breathing",
+                    "Thunder Breathing",
+                    "Water Breathing",
+                    "Wind Breathing",
+                    "Beast Breathing"
+                  ],
+                  "def": "Flower Breathing"
+                },
+                {
+                  "t": "button",
+                  "label": "Teleport To Trainer"
+                },
+                {
+                  "t": "divider"
+                },
+                {
+                  "t": "button",
+                  "label": "Refresh Lists"
+                }
+              ]
+            },
+            {
+              "title": "Coordinates",
+              "icon": "Crosshair",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "input",
+                  "id": "demonfall_Coordinates",
+                  "label": "Coordinates",
+                  "def": "",
+                  "ph": "X, Y, Z"
+                },
+                {
+                  "t": "button",
+                  "label": "Tween To"
+                },
+                {
+                  "t": "button",
+                  "label": "Copy Position"
                 }
               ]
             }
@@ -2251,21 +2386,45 @@
             },
             {
               "t": "toggle",
-              "id": "Menu_AutoExecute",
-              "label": "Auto Execute",
+              "id": "Menu_HideLoading",
+              "label": "Hide Loading Screen",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "Menu_CustomCursor",
+              "label": "Custom Cursor",
               "def": true
             },
             {
               "t": "toggle",
-              "id": "Menu_LogoButton",
-              "label": "Show Logo Button",
-              "def": true
+              "id": "Menu_AutoExecute",
+              "label": "Auto Execute",
+              "def": false
             },
             {
               "t": "toggle",
               "id": "KeybindMenuOpen",
               "label": "Open Keybind Menu",
+              "def": true
+            },
+            {
+              "t": "toggle",
+              "id": "WatermarkVisible",
+              "label": "Show Watermark",
+              "def": true
+            },
+            {
+              "t": "toggle",
+              "id": "SilentMode",
+              "label": "Silent Mode",
               "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "CatVisible",
+              "label": "Show Cat",
+              "def": true
             },
             {
               "t": "dropdown",
@@ -2296,10 +2455,6 @@
               "t": "divider"
             },
             {
-              "t": "button",
-              "label": "Replay Start Guide"
-            },
-            {
               "t": "input",
               "id": "MenuKeybind",
               "label": "Menu bind",
@@ -2311,186 +2466,38 @@
             },
             {
               "t": "button",
-              "label": "Hard Reset Lucid: REWRITE"
-            }
-          ]
-        },
-        {
-          "title": "Language & Text",
-          "icon": "Globe",
-          "items": [
-            {
-              "t": "label",
-              "text": "Showing English. Click below to pick another language."
-            },
-            {
-              "t": "button",
-              "label": "Change Language"
+              "label": "Hard Reset Courage Hub"
             }
           ]
         },
         {
           "title": "Themes",
-          "icon": "Paintbrush",
+          "icon": "Palette",
           "items": [
             {
-              "t": "color",
-              "id": "BackgroundColor",
-              "label": "Background color",
-              "def": "#000000"
-            },
-            {
-              "t": "color",
-              "id": "MainColor",
-              "label": "Main color",
-              "def": "#0e0e0e"
-            },
-            {
-              "t": "color",
-              "id": "AccentColor",
-              "label": "Accent color",
-              "def": "#f0f0f0"
-            },
-            {
-              "t": "color",
-              "id": "OutlineColor",
-              "label": "Outline color",
-              "def": "#2e2e2e"
-            },
-            {
-              "t": "color",
-              "id": "FontColor",
-              "label": "Font color",
-              "def": "#ffffff"
-            },
-            {
               "t": "label",
-              "text": "Contrast check: n/a"
+              "text": "This UI build has no selectable themes."
+            }
+          ]
+        },
+        {
+          "title": "Target Card",
+          "icon": "IdCard",
+          "items": [
+            {
+              "t": "toggle",
+              "id": "TargetCard",
+              "label": "Target Card",
+              "def": true
             },
             {
-              "t": "dropdown",
-              "id": "FontFace",
-              "label": "Font Face",
-              "values": [
-                "BuilderSans",
-                "Code",
-                "Fantasy",
-                "Gotham",
-                "Jura",
-                "Roboto",
-                "RobotoMono",
-                "SourceSans"
-              ],
-              "def": "Code"
-            },
-            {
-              "t": "input",
-              "id": "BackgroundImage",
-              "label": "Background Image",
-              "def": ""
-            },
-            {
-              "t": "divider"
-            },
-            {
-              "t": "dropdown",
-              "id": "ThemeManager_ThemeList",
-              "label": "Theme list",
-              "values": [
-                "Default",
-                "BBot",
-                "Fatality",
-                "Jester",
-                "Mint",
-                "Tokyo Night",
-                "Ubuntu",
-                "Quartz",
-                "Nord",
-                "Dracula",
-                "Monokai",
-                "Gruvbox",
-                "Solarized",
-                "Catppuccin",
-                "One Dark",
-                "Cyberpunk",
-                "Oceanic Next",
-                "Material"
-              ],
-              "def": "Default"
-            },
-            {
-              "t": "button",
-              "label": "Set as default"
-            },
-            {
-              "t": "divider"
-            },
-            {
-              "t": "input",
-              "id": "ThemeManager_CustomThemeName",
-              "label": "Custom theme name",
-              "def": ""
-            },
-            {
-              "t": "button",
-              "label": "Create theme"
-            },
-            {
-              "t": "divider"
-            },
-            {
-              "t": "dropdown",
-              "id": "ThemeManager_CustomThemeList",
-              "label": "Custom themes",
-              "values": [
-                "Loaded in game"
-              ],
-              "def": "Loaded in game"
-            },
-            {
-              "t": "button",
-              "label": "Load theme"
-            },
-            {
-              "t": "button",
-              "label": "Overwrite theme"
-            },
-            {
-              "t": "button",
-              "label": "Delete theme"
-            },
-            {
-              "t": "button",
-              "label": "Refresh list"
-            },
-            {
-              "t": "button",
-              "label": "Set as default"
-            },
-            {
-              "t": "button",
-              "label": "Reset default"
-            },
-            {
-              "t": "label",
-              "text": "Current default theme: ..."
-            },
-            {
-              "t": "divider"
-            },
-            {
-              "t": "input",
-              "id": "ThemeManager_ThemeJSON",
-              "label": "Theme JSON",
-              "def": ""
-            },
-            {
-              "t": "button",
-              "label": "Import theme"
-            },
-            {
-              "t": "button",
-              "label": "Export current theme"
+              "t": "slider",
+              "id": "TargetCardScale",
+              "label": "Scale",
+              "min": 50,
+              "max": 200,
+              "def": 100,
+              "suffix": "%"
             }
           ]
         }
@@ -2551,6 +2558,12 @@
               "text": "Current autoload config: ..."
             },
             {
+              "t": "toggle",
+              "id": "SaveManager_AutoSave",
+              "label": "Auto Save Config",
+              "def": true
+            },
+            {
               "t": "divider"
             },
             {
@@ -2566,6 +2579,76 @@
             {
               "t": "button",
               "label": "Export current config"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "icon": "User",
+      "left": [
+        {
+          "title": "Discord",
+          "icon": "MessageCircle",
+          "collapsed": true,
+          "items": [
+            {
+              "t": "label",
+              "text": "Discord: Not linked"
+            },
+            {
+              "t": "label",
+              "text": "License Key: None"
+            },
+            {
+              "t": "label",
+              "text": "Time Left: <font color=\"#fbbf24\">Unknown</font>"
+            },
+            {
+              "t": "label",
+              "text": "HWID: GetC••••••••Id()"
+            },
+            {
+              "t": "label",
+              "text": "User ID: 1"
+            },
+            {
+              "t": "label",
+              "text": "Executions: 1"
+            },
+            {
+              "t": "button",
+              "label": "Copy HWID"
+            }
+          ]
+        }
+      ],
+      "right": [
+        {
+          "title": "Roblox",
+          "icon": "Gamepad2",
+          "collapsed": true,
+          "items": [
+            {
+              "t": "label",
+              "text": "Name: LocalPlayer"
+            },
+            {
+              "t": "label",
+              "text": "Display Name: Player"
+            },
+            {
+              "t": "label",
+              "text": "User ID: 1"
+            },
+            {
+              "t": "label",
+              "text": "Account Age: 0 days"
+            },
+            {
+              "t": "label",
+              "text": "Premium: No"
             }
           ]
         }
