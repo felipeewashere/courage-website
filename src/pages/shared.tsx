@@ -62,7 +62,7 @@ function Purchase({ plan, onClose }: { plan: typeof config.plans[number]; onClos
 }
 
 export function Plans() {
-  const t = useT(), money = useMoney(), [buying, setBuying] = useState<typeof config.plans[number] | null>(null)
+  const t = useT(), money = useMoney(), stock = useFile<Record<string, number>>('data/stock.json', {}), [buying, setBuying] = useState<typeof config.plans[number] | null>(null)
   return (
     <section className="plans" id="pricing">
       <header><small>{t('Pricing')}</small><h2>{t('Pick Your Plan')}</h2><p>{t('Both plans unlock every supported game.')}</p></header>
@@ -72,7 +72,7 @@ export function Plans() {
             {p.popular && <em>{t('Most popular')}</em>}
             <h3>{t(p.name)}</h3>
             <p className="price">{money(p.eur)}<small>{t(p.period)}</small></p>
-            <p className="about">{t(p.about)}</p>
+            <p className="about">{t(p.about)}{stock?.[p.product] !== undefined && ` · ${stock[p.product] ? t('{n} in stock', stock[p.product]) : t('Out of stock')}`}</p>
             <ul>{p.points.map((x) => <li key={x}><i><Icon node={Check} size={10} /></i>{t(x)}</li>)}</ul>
             {config.checkout
               ? <button aria-haspopup="dialog" onClick={() => setBuying(p)}>{t('Purchase')}</button>

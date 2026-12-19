@@ -5,6 +5,7 @@
 //                   falls back to this copy), plus the website icon of every executor WEAO has no logo for
 //   rates.json      what one US dollar is worth, for the currency switch
 //   covers.json     Roblox game thumbnails by script slug, copied to public/covers/
+//   stock.json      keys left per SellAuth product. Needs SELLAUTH_API_KEY (a restricted key: Products = View, nothing else)
 // A source that fails keeps its previous file, so a bad network never empties a page.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -92,6 +93,22 @@ async function covers() {
   return `${Object.keys(map).length} covers`
 }
 
-for (const [name, job, fallback] of [['showcases.json', showcases, []], ['executors.json', executors, { fetched: null, versions: null, list: [], icons: {} }], ['rates.json', rates, { USD: 1 }], ['covers.json', covers, {}]]) {
+/** Without a key, or when the shop does not answer, the site shows no stock instead of an old number. */
+async function stock() {
+  const key = process.env.SELLAUTH_API_KEY, left = {}
+  try {
+    if (!key) return 'no SELLAUTH_API_KEY, not shown'
+    const config = fs.readFileSync(new URL('../src/config.ts', import.meta.url), 'utf8'), shop = config.match(/shopId: (\d+)/)[1]
+    for (const [, product, variant] of config.matchAll(/product: (\d+), variant: (\d+)/g)) {
+      const p = await (await get(`https://api.sellauth.com/v1/shops/${shop}/products/${product}`, { Authorization: `Bearer ${key}`, Accept: 'application/json' })).json()
+      const n = (p.data ?? p).variants?.find((v) => v.id === +variant)?.stock
+      if (typeof n !== 'number') throw new Error(`no stock in the answer for product ${product}`)
+      if (n >= 0) left[product] = n // -1 is unlimited
+    }
+    return JSON.stringify(left)
+  } catch (e) { for (const k in left) delete left[k]; throw e } finally { save('stock.json', left) }
+}
+
+for (const [name, job, fallback] of [['stock.json', stock, {}], ['showcases.json', showcases, []], ['executors.json', executors, { fetched: null, versions: null, list: [], icons: {} }], ['rates.json', rates, { USD: 1 }], ['covers.json', covers, {}]]) {
   try { console.log(`${name}: ${await job()}`) } catch (e) { keep(name, fallback); console.warn(`${name}: kept the old file (${e.message})`) }
 }

@@ -36,6 +36,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
+          SELLAUTH_API_KEY: ${{ secrets.SELLAUTH_API_KEY }}
           VITE_BASE: ${{ vars.SITE_BASE || format('/{0}/', github.event.repository.name) }}
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}

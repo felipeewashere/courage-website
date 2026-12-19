@@ -36,6 +36,7 @@ Live at getlucid.cc from github.com/felipeewashere/courage-website: copy this fo
 That repo is public, so `PLAN.md` and `HIGGSFIELD_PROMPT.md` stay out of it.
 
 `.github/workflows/pages.yml` builds and publishes to GitHub Pages when `Website/` is the root of its own repo.
+Stock on the plans: repo secret `SELLAUTH_API_KEY`, a restricted SellAuth key with Products = View and nothing else. Without it no stock is shown. Refreshed every hour.
 Set repo variables `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and `SITE_BASE=/` if you use a custom domain.
 
 ## Games and their menus
