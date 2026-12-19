@@ -6,7 +6,7 @@ export const config = {
   youtube: 'https://www.youtube.com/channel/UCzMISdSXFr2z4Z-Uvv5NnNQ',
   // Our SellAuth shop. `eur` is only what the site shows (the shop decides what is charged), so change it here as well when
   // you change a price there. `product` and `variant` are the ids from dash.sellauth.com/products.
-  shop: 'https://couragehub.mysellauth.com',
+  shop: 'https://courage-labs-llc.mysellauth.com',
   shopId: 278227,
   // true: the plan buttons open the SellAuth checkout. false: they open our Discord. Keep it false until the shop's two
   // products say what they really are (script access), not an e-book.
