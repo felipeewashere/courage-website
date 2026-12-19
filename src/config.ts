@@ -10,7 +10,7 @@ export const config = {
   shopId: 278227,
   // true: the plan buttons open the SellAuth checkout. false: they open our Discord. Keep it false until the shop's two
   // products say what they really are (script access), not an e-book.
-  checkout: false,
+  checkout: true,
   plans: [
     {
       id: 'monthly', name: 'Monthly', eur: 10, period: 'per month', product: 973018, variant: 1928918, about: '30 days of access', popular: false,

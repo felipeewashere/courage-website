@@ -32,7 +32,8 @@ Visitors can only read published rows. Writes need a signed-in user who is in `a
 
 ## Deploy
 
-Live at getlucid.cc from github.com/felipeewashere/courage-website: copy this folder into a clone of it and push to `main`.
+Live at getcourage.org from github.com/felipeewashere/courage-website: copy this folder into a clone of it and push to `main`.
+The old domain getlucid.cc is served by github.com/felipeewashere/getlucid-redirect, which sends every link to the same page on getcourage.org.
 That repo is public, so `PLAN.md` and `HIGGSFIELD_PROMPT.md` stay out of it.
 
 `.github/workflows/pages.yml` builds and publishes to GitHub Pages when `Website/` is the root of its own repo.
