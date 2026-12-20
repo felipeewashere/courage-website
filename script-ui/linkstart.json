@@ -203,6 +203,18 @@
                               "max": 30,
                               "def": 4,
                               "suffix": "lv"
+                            },
+                            {
+                              "t": "toggle",
+                              "id": "ls_QuestClimb",
+                              "label": "Climb Labyrinth",
+                              "def": false
+                            },
+                            {
+                              "t": "toggle",
+                              "id": "ls_QuestNicholas",
+                              "label": "Fight Nicholas",
+                              "def": true
                             }
                           ]
                         }
@@ -259,7 +271,8 @@
                       "label": "Types",
                       "values": [
                         "Mobs",
-                        "Minibosses"
+                        "Minibosses",
+                        "Christmas"
                       ],
                       "multi": true,
                       "def": [
@@ -276,7 +289,7 @@
                           "id": "ls_MobPick",
                           "label": "Mobs",
                           "values": [
-                            "Loaded in game"
+                            "Any"
                           ],
                           "multi": true,
                           "def": []
@@ -293,7 +306,7 @@
                           "id": "ls_MiniPick",
                           "label": "Minibosses",
                           "values": [
-                            "Loaded in game"
+                            "Any"
                           ],
                           "multi": true,
                           "def": []
@@ -305,6 +318,29 @@
                           "def": false
                         }
                       ]
+                    },
+                    {
+                      "t": "dep",
+                      "on": "ls_EnemyTypes",
+                      "equals": "Christmas",
+                      "items": [
+                        {
+                          "t": "dropdown",
+                          "id": "ls_XmasPick",
+                          "label": "Christmas Enemies",
+                          "values": [
+                            "Any"
+                          ],
+                          "multi": true,
+                          "def": []
+                        }
+                      ]
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "ls_MobHats",
+                      "label": "Santa Hats Only",
+                      "def": false
                     }
                   ]
                 },
@@ -343,8 +379,20 @@
                         },
                         {
                           "t": "toggle",
+                          "id": "ls_BossBelow",
+                          "label": "Below Boss Level",
+                          "def": false
+                        },
+                        {
+                          "t": "toggle",
                           "id": "ls_BossLastLife",
                           "label": "Risk The Last Life",
+                          "def": false
+                        },
+                        {
+                          "t": "toggle",
+                          "id": "ls_BossLeave",
+                          "label": "Leave After Kill",
                           "def": false
                         }
                       ]
@@ -382,6 +430,74 @@
                   "text": "Idle"
                 }
               ]
+            },
+            {
+              "title": "Auto Christmas",
+              "icon": "Gift",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "ls_AutoXmas",
+                  "label": "Auto Christmas",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "ls_AutoXmas",
+                  "items": [
+                    {
+                      "t": "toggle",
+                      "id": "ls_XmasBells",
+                      "label": "Hang Silver Bells",
+                      "def": false
+                    },
+                    {
+                      "t": "slider",
+                      "id": "ls_XmasBellsAt",
+                      "label": "Hang From",
+                      "min": 1,
+                      "max": 50,
+                      "def": 5,
+                      "suffix": "bells"
+                    },
+                    {
+                      "t": "slider",
+                      "id": "ls_XmasBellsStop",
+                      "label": "Stop At",
+                      "min": 1,
+                      "max": 50,
+                      "def": 50,
+                      "suffix": "bells"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "ls_XmasAntlers",
+                      "label": "Lay Antlers",
+                      "def": false
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "ls_XmasHop",
+                      "label": "Server Hop",
+                      "def": false
+                    },
+                    {
+                      "t": "slider",
+                      "id": "ls_XmasMinBells",
+                      "label": "Min Bells",
+                      "min": 1,
+                      "max": 49,
+                      "def": 25,
+                      "suffix": "bells"
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
             }
           ]
         },
@@ -408,7 +524,7 @@
                       "id": "ls_GatherPick",
                       "label": "Nodes",
                       "values": [
-                        "Loaded in game"
+                        "Any"
                       ],
                       "multi": true,
                       "def": []
@@ -447,7 +563,7 @@
                       "id": "ls_ProfPick",
                       "label": "Professions",
                       "values": [
-                        "Loaded in game"
+                        "Fishing"
                       ],
                       "multi": true,
                       "def": []
@@ -562,7 +678,7 @@
                       "id": "ls_FishPick",
                       "label": "Fish",
                       "values": [
-                        "Loaded in game"
+                        "Any"
                       ],
                       "multi": true,
                       "def": []
@@ -685,6 +801,7 @@
                         "Spear",
                         "Dagger",
                         "Rapier",
+                        "Rapier and Shield",
                         "Katana",
                         "Greathammer"
                       ],
@@ -855,6 +972,10 @@
                       "def": []
                     }
                   ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
                 }
               ]
             }
@@ -870,6 +991,24 @@
                   "id": "ls_AutoBag",
                   "label": "Auto Recover Bag",
                   "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "ls_AutoBag",
+                  "items": [
+                    {
+                      "t": "toggle",
+                      "id": "ls_BagOthers",
+                      "label": "Loot Other Players' Bags",
+                      "def": false
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "ls_BagHop",
+                      "label": "Server Hop For Bags",
+                      "def": false
+                    }
+                  ]
                 },
                 {
                   "t": "label",
@@ -1265,12 +1404,41 @@
                   ]
                 },
                 {
+                  "t": "toggle",
+                  "id": "ls_BossSaveHeals",
+                  "label": "Save Potions For Boss",
+                  "def": true
+                },
+                {
                   "t": "label",
                   "text": "Idle"
                 }
               ]
             }
           ]
+        },
+        {
+          "name": "Sniper",
+          "left": [
+            {
+              "title": "Auto Snipe",
+              "icon": "Crosshair",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "ls_AutoSnipe",
+                  "label": "Auto Snipe",
+                  "def": false
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            }
+          ],
+          "right": []
         },
         {
           "name": "Settings",
@@ -1308,7 +1476,7 @@
                 {
                   "t": "toggle",
                   "id": "ls_AutoSkill",
-                  "label": "Auto Skill",
+                  "label": "Auto Abilities",
                   "def": false
                 },
                 {
@@ -1318,9 +1486,9 @@
                     {
                       "t": "dropdown",
                       "id": "ls_SkillPick",
-                      "label": "Skills",
+                      "label": "Abilities",
                       "values": [
-                        "Loaded in game"
+                        "Any"
                       ],
                       "multi": true,
                       "def": []
@@ -1332,10 +1500,8 @@
                       "def": true
                     },
                     {
-                      "t": "toggle",
-                      "id": "ls_SkillSlot",
-                      "label": "Auto Best Skill",
-                      "def": true
+                      "t": "label",
+                      "text": "Idle"
                     }
                   ]
                 },
@@ -1425,12 +1591,6 @@
                       "max": 100,
                       "def": 90,
                       "suffix": "% HP"
-                    },
-                    {
-                      "t": "toggle",
-                      "id": "ls_BossSaveHeals",
-                      "label": "Save Potions For Boss",
-                      "def": true
                     }
                   ]
                 },
@@ -1477,6 +1637,15 @@
                   "t": "dep",
                   "on": "ls_AutoHop",
                   "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "ls_HopFloor",
+                      "label": "Floor",
+                      "values": [
+                        "Current Floor"
+                      ],
+                      "def": "Current Floor"
+                    },
                     {
                       "t": "slider",
                       "id": "ls_HopMax",
@@ -1536,6 +1705,8 @@
                   "values": [
                     "Auto Empty Server",
                     "Auto Recover Bag",
+                    "Auto Snipe",
+                    "Auto Christmas",
                     "Auto Bazaar",
                     "Auto Sell",
                     "Auto Bank",
@@ -1552,32 +1723,6 @@
                   ],
                   "multi": true,
                   "def": []
-                },
-                {
-                  "t": "dropdown",
-                  "id": "ls_FarmSwitch",
-                  "label": "Next Farm",
-                  "values": [
-                    "When Done",
-                    "After A Time"
-                  ],
-                  "def": "When Done"
-                },
-                {
-                  "t": "dep",
-                  "on": "ls_FarmSwitch",
-                  "equals": "After A Time",
-                  "items": [
-                    {
-                      "t": "slider",
-                      "id": "ls_FarmSwitchAfter",
-                      "label": "Time Each",
-                      "min": 1,
-                      "max": 120,
-                      "def": 15,
-                      "suffix": "min"
-                    }
-                  ]
                 }
               ]
             }
@@ -1966,6 +2111,18 @@
               "id": "ls_NoStun",
               "label": "No Stun",
               "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "ls_NoFog",
+              "label": "No Fog",
+              "def": false
+            },
+            {
+              "t": "toggle",
+              "id": "ls_NoSnow",
+              "label": "No Snow",
+              "def": false
             }
           ]
         },
@@ -2345,6 +2502,75 @@
               ]
             },
             {
+              "title": "Death Bags",
+              "icon": "Package",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "Bags_Enable",
+                  "label": "Enable Death Bag ESP",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "Bags_Enable",
+                  "items": [
+                    {
+                      "t": "toggle",
+                      "id": "Bags_Name",
+                      "label": "Name",
+                      "def": true,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Bags_Info",
+                      "label": "Details",
+                      "def": false,
+                      "color": "#dcdcdc"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Bags_Distance",
+                      "label": "Distance",
+                      "def": true,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "dep",
+                      "on": "Bags_Distance",
+                      "items": [
+                        {
+                          "t": "slider",
+                          "id": "Bags_MaxDistance",
+                          "label": "Max Distance",
+                          "min": 50,
+                          "max": 10000,
+                          "def": 5000,
+                          "suffix": "studs"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Bags_Tracer",
+                      "label": "Tracer",
+                      "def": false,
+                      "color": "#ffd250"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Bags_Arrow",
+                      "label": "Off-Screen Arrow",
+                      "def": false,
+                      "color": "#ffd250"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "title": "Network Ownership ESP",
               "icon": "Network",
               "collapsed": true,
@@ -2563,48 +2789,58 @@
               ]
             },
             {
-              "title": "Death Bags",
-              "icon": "Package",
+              "title": "Christmas Secrets",
+              "icon": "Gift",
               "collapsed": true,
               "items": [
                 {
                   "t": "toggle",
-                  "id": "Bags_Enable",
-                  "label": "Enable Death Bag ESP",
+                  "id": "Xmas_Enable",
+                  "label": "Enable Christmas Secret ESP",
                   "def": false
                 },
                 {
                   "t": "dep",
-                  "on": "Bags_Enable",
+                  "on": "Xmas_Enable",
                   "items": [
                     {
+                      "t": "dropdown",
+                      "id": "Xmas_Show",
+                      "label": "Show",
+                      "values": [
+                        "Loaded in game"
+                      ],
+                      "multi": true,
+                      "def": []
+                    },
+                    {
                       "t": "toggle",
-                      "id": "Bags_Name",
+                      "id": "Xmas_Name",
                       "label": "Name",
                       "def": true,
                       "color": "#ffffff"
                     },
                     {
                       "t": "toggle",
-                      "id": "Bags_Info",
+                      "id": "Xmas_Info",
                       "label": "Details",
                       "def": false,
                       "color": "#dcdcdc"
                     },
                     {
                       "t": "toggle",
-                      "id": "Bags_Distance",
+                      "id": "Xmas_Distance",
                       "label": "Distance",
                       "def": true,
                       "color": "#ffffff"
                     },
                     {
                       "t": "dep",
-                      "on": "Bags_Distance",
+                      "on": "Xmas_Distance",
                       "items": [
                         {
                           "t": "slider",
-                          "id": "Bags_MaxDistance",
+                          "id": "Xmas_MaxDistance",
                           "label": "Max Distance",
                           "min": 50,
                           "max": 10000,
@@ -2615,14 +2851,14 @@
                     },
                     {
                       "t": "toggle",
-                      "id": "Bags_Tracer",
+                      "id": "Xmas_Tracer",
                       "label": "Tracer",
                       "def": false,
                       "color": "#ffd250"
                     },
                     {
                       "t": "toggle",
-                      "id": "Bags_Arrow",
+                      "id": "Xmas_Arrow",
                       "label": "Off-Screen Arrow",
                       "def": false,
                       "color": "#ffd250"
@@ -2704,12 +2940,6 @@
               "icon": "SunMoon",
               "collapsed": true,
               "items": [
-                {
-                  "t": "toggle",
-                  "id": "NoFog",
-                  "label": "No Fog",
-                  "def": false
-                },
                 {
                   "t": "toggle",
                   "id": "Fullbright",
@@ -2868,6 +3098,12 @@
                       "def": "White"
                     }
                   ]
+                },
+                {
+                  "t": "toggle",
+                  "id": "ls_NoBuildings",
+                  "label": "Remove Buildings",
+                  "def": false
                 }
               ]
             },
@@ -2967,6 +3203,7 @@
                       "label": "Alerts",
                       "values": [
                         "Staff",
+                        "Ragout Rabbit",
                         "Merchant Wagon"
                       ],
                       "multi": true,
