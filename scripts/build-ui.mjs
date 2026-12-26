@@ -22,7 +22,7 @@ const CONTROLS = new Set(['toggle', 'slider', 'dropdown', 'input', 'color', 'but
 
 const solar = JSON.parse(fs.readFileSync(path.join(root, 'node_modules', '@iconify-json', 'solar', 'icons.json'), 'utf8'))
 const solarIcon = (name) => (solar.icons[name] ?? solar.icons[solar.aliases?.[name]?.parent])?.body
-const lua = path.join(root, '..', 'Library', 'src', 'Filled.lua')
+const lua = path.join(root, '..', 'Courage Hub', 'Library', 'src', 'Filled.lua')
 const filled = new Map(fs.existsSync(lua) ? [...fs.readFileSync(lua, 'utf8').matchAll(/\["([a-z0-9-]+)"\] = "([a-z0-9-]+)"/g)].map((m) => [m[1], m[2]]) : [])
 const kebab = (name) => name.replace(/([a-z])(?=[A-Z0-9])|([0-9])(?=[A-Z])/g, '$1$2-').toLowerCase()
 
@@ -59,7 +59,7 @@ for (const { slug, name } of GAMES) {
 }
 fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify(index))
 
-if (!filled.size) { // the published repo has no Library/ next to it, so the icons made on our PC stay
+if (!filled.size) { // the published repo has no Courage Hub/ next to it, so the icons made on our PC stay
   console.log(`ui: ${index.length} games, kept the committed icons`)
   process.exit()
 }
