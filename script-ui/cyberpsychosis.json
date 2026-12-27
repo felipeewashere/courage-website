@@ -305,8 +305,10 @@
                       "id": "cp_JobKinds",
                       "label": "Jobs",
                       "values": [
+                        "A Jolly Visit",
                         "Arasaka: Dead Signal",
                         "Assassination",
+                        "Back-Alley Clinic",
                         "Black Veil",
                         "Blackout",
                         "Bounty",
@@ -367,8 +369,10 @@
                       "id": "cp_JobBlacklist",
                       "label": "Blacklist",
                       "values": [
+                        "A Jolly Visit",
                         "Arasaka: Dead Signal",
                         "Assassination",
+                        "Back-Alley Clinic",
                         "Black Veil",
                         "Blackout",
                         "Bounty",
@@ -495,6 +499,14 @@
                     },
                     {
                       "t": "slider",
+                      "id": "cp_JobCrewSize",
+                      "label": "Crew Size",
+                      "min": 1,
+                      "max": 6,
+                      "def": 1
+                    },
+                    {
+                      "t": "slider",
                       "id": "cp_JobRejoinAfter",
                       "label": "Jobs Between Rejoins",
                       "min": 0,
@@ -600,15 +612,27 @@
                     },
                     {
                       "t": "toggle",
-                      "id": "cp_AutoContract",
+                      "id": "cp_GunContract",
                       "label": "Auto Contract",
-                      "def": true
+                      "def": false
                     },
                     {
                       "t": "toggle",
                       "id": "cp_LootOnly",
                       "label": "Loot Only",
                       "def": false
+                    },
+                    {
+                      "t": "dep",
+                      "on": "cp_LootOnly",
+                      "items": [
+                        {
+                          "t": "toggle",
+                          "id": "cp_LootOnlyNotExtreme",
+                          "label": "Not On Extreme Jobs",
+                          "def": false
+                        }
+                      ]
                     },
                     {
                       "t": "toggle",
@@ -659,6 +683,12 @@
                       "suffix": "studs"
                     },
                     {
+                      "t": "toggle",
+                      "id": "cp_ReloadAway",
+                      "label": "Reload Away From Enemies",
+                      "def": false
+                    },
+                    {
                       "t": "slider",
                       "id": "cp_FightRange",
                       "label": "Fight Range",
@@ -693,6 +723,12 @@
                       "id": "cp_WaitMaxTac",
                       "label": "Wait Out MaxTac",
                       "def": true
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_WaitLag",
+                      "label": "Wait Out Lag",
+                      "def": false
                     },
                     {
                       "t": "toggle",
@@ -1114,6 +1150,7 @@
                         "Burst",
                         "Perk Q",
                         "Perk H",
+                        "Perk I",
                         "Chrome 1",
                         "Chrome 2",
                         "Chrome 3"
@@ -1155,6 +1192,19 @@
                   "text": "Idle"
                 }
               ]
+            },
+            {
+              "title": "Auto Silverhand",
+              "icon": "MessageCircle",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoSilverhand",
+                  "label": "Auto Silverhand",
+                  "def": false
+                }
+              ]
             }
           ],
           "right": []
@@ -1185,6 +1235,7 @@
                     "Cyberware",
                     "Sell",
                     "Daily",
+                    "Season Pass",
                     "Prestige",
                     "Trait",
                     "Psycho Token",
@@ -1432,6 +1483,12 @@
                       ]
                     },
                     {
+                      "t": "toggle",
+                      "id": "cp_UpgradeOrder",
+                      "label": "In Tick Order",
+                      "def": false
+                    },
+                    {
                       "t": "slider",
                       "id": "cp_UpgradeKeep",
                       "label": "Keep Crew Money",
@@ -1514,6 +1571,12 @@
                       "def": [
                         "Reflex"
                       ]
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cp_TrainFood",
+                      "label": "Training Food",
+                      "def": false
                     }
                   ]
                 },
@@ -1538,6 +1601,16 @@
                   "t": "dep",
                   "on": "cp_AutoPerk",
                   "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "cp_PerkPicks",
+                      "label": "Perks",
+                      "values": [
+                        "Loaded in game"
+                      ],
+                      "multi": true,
+                      "def": []
+                    },
                     {
                       "t": "dropdown",
                       "id": "cp_PerkTrees",
@@ -1601,6 +1674,23 @@
                       "def": "cash"
                     }
                   ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Season Pass",
+              "icon": "Ticket",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoSeason",
+                  "label": "Auto Season Pass",
+                  "def": false
                 },
                 {
                   "t": "label",
@@ -2255,6 +2345,17 @@
               "items": [
                 {
                   "t": "dropdown",
+                  "id": "cp_Weapon",
+                  "label": "Weapon",
+                  "values": [
+                    "Primary",
+                    "Secondary",
+                    "Third"
+                  ],
+                  "def": "Primary"
+                },
+                {
+                  "t": "dropdown",
                   "id": "cp_TargetPriority",
                   "label": "Priority",
                   "values": [
@@ -2579,7 +2680,7 @@
               "t": "toggle",
               "id": "cp_InstantInteract",
               "label": "Instant Interact",
-              "def": true
+              "def": false
             }
           ]
         },
@@ -3910,6 +4011,40 @@
                       "def": []
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "title": "Auto Redeem Codes",
+              "icon": "Ticket",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoCodes",
+                  "label": "Auto Redeem Codes",
+                  "def": false
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Tree Gift",
+              "icon": "Gift",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cp_AutoTree",
+                  "label": "Auto Tree Gift",
+                  "def": false
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
                 }
               ]
             },

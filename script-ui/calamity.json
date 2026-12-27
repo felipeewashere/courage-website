@@ -170,6 +170,7 @@
                             "Clan Work",
                             "Missing People",
                             "Contracts",
+                            "Cursed Objects",
                             "Promotion"
                           ],
                           "multi": true,
@@ -228,6 +229,7 @@
                         "Clan Work",
                         "Missing People",
                         "Contracts",
+                        "Cursed Objects",
                         "Promotion"
                       ],
                       "def": "Story Quests"
@@ -287,7 +289,20 @@
                             "Centipede",
                             "Spider",
                             "Mantis",
-                            "Serpent"
+                            "Serpent",
+                            "Plague Rat"
+                          ],
+                          "multi": true,
+                          "def": []
+                        },
+                        {
+                          "t": "dropdown",
+                          "id": "cal_CurseTypes",
+                          "label": "Curse Type",
+                          "values": [
+                            "Disease",
+                            "Imaginary",
+                            "Wandering"
                           ],
                           "multi": true,
                           "def": []
@@ -447,6 +462,54 @@
                   "text": "Idle"
                 }
               ]
+            },
+            {
+              "title": "Auto Ritual",
+              "icon": "Ghost",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "cal_AutoRitual",
+                  "label": "Auto Ritual",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "cal_AutoRitual",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "cal_RitualPick",
+                      "label": "Shikigami",
+                      "values": [
+                        "Toad",
+                        "Rabbit Escape",
+                        "Nue",
+                        "Great Serpent",
+                        "Piercing Ox",
+                        "Max Elephant",
+                        "Round Deer",
+                        "Mahoraga"
+                      ],
+                      "multi": true,
+                      "def": [
+                        "Round Deer",
+                        "Max Elephant",
+                        "Piercing Ox",
+                        "Rabbit Escape",
+                        "Great Serpent",
+                        "Nue",
+                        "Toad"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
             }
           ],
           "right": [
@@ -546,12 +609,7 @@
                           "id": "cal_BossPick",
                           "label": "Bosses",
                           "values": [
-                            "Choso",
-                            "Naoya Zenin",
-                            "Hanami",
-                            "Jogo",
-                            "Toji Fushiguro",
-                            "Yuta Okkotsu"
+                            "Loaded in game"
                           ],
                           "multi": true,
                           "def": []
@@ -567,8 +625,30 @@
                           "id": "cal_BossHop",
                           "label": "Auto Server Hop",
                           "def": false
+                        },
+                        {
+                          "t": "dep",
+                          "on": "cal_BossHop",
+                          "items": [
+                            {
+                              "t": "dropdown",
+                              "id": "cal_BossHopTo",
+                              "label": "Server",
+                              "values": [
+                                "Public",
+                                "Private"
+                              ],
+                              "def": "Public"
+                            }
+                          ]
                         }
                       ]
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cal_BossOffers",
+                      "label": "Auto Accept Boss Offers",
+                      "def": false
                     },
                     {
                       "t": "label",
@@ -799,7 +879,8 @@
                       "values": [
                         "Broken Bones",
                         "Bleeding",
-                        "Poison"
+                        "Poison",
+                        "Sick"
                       ],
                       "multi": true,
                       "def": []
@@ -840,10 +921,18 @@
                         "Blade Arts",
                         "Guard",
                         "New Shadow Style",
-                        "Heavenly Restriction"
+                        "Heavenly Restriction",
+                        "Flow",
+                        "Black Flash"
                       ],
                       "multi": true,
                       "def": []
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "cal_LearnOutput",
+                      "label": "Auto Raise Output",
+                      "def": false
                     }
                   ]
                 }
@@ -1602,7 +1691,7 @@
                 {
                   "t": "toggle",
                   "id": "cal_AutoChant",
-                  "label": "Auto Chant",
+                  "label": "Auto Veil",
                   "def": false
                 },
                 {
@@ -1888,6 +1977,12 @@
                 },
                 {
                   "t": "toggle",
+                  "id": "cal_OwnServer",
+                  "label": "Auto Private Server",
+                  "def": false
+                },
+                {
+                  "t": "toggle",
                   "id": "cal_Hunted",
                   "label": "Hunted Alert",
                   "def": false
@@ -1977,7 +2072,7 @@
                 {
                   "t": "toggle",
                   "id": "cal_AutoClash",
-                  "label": "Auto Clash",
+                  "label": "Auto Clash & Chokeout",
                   "def": false
                 },
                 {
@@ -1999,6 +2094,7 @@
                   "label": "Order",
                   "values": [
                     "Auto Snipe",
+                    "Auto Ritual",
                     "Auto Farm Materials",
                     "Auto Quest",
                     "Auto Raid",
@@ -2925,6 +3021,12 @@
             },
             {
               "t": "toggle",
+              "id": "cal_NoRagdoll",
+              "label": "No Ragdoll",
+              "def": false
+            },
+            {
+              "t": "toggle",
               "id": "cal_NoKnockback",
               "label": "No Knockback",
               "def": false
@@ -2962,8 +3064,8 @@
             {
               "t": "toggle",
               "id": "cal_NoHold",
-              "label": "No Interact Hold",
-              "def": false
+              "label": "Instant Proximity Prompt",
+              "def": true
             },
             {
               "t": "toggle",
@@ -3585,6 +3687,12 @@
                   "items": [
                     {
                       "t": "toggle",
+                      "id": "Enemies_CurseType",
+                      "label": "Curse Type",
+                      "def": false
+                    },
+                    {
+                      "t": "toggle",
                       "id": "Enemies_Grade",
                       "label": "Grade",
                       "def": false
@@ -4066,6 +4174,12 @@
                       "def": "White"
                     }
                   ]
+                },
+                {
+                  "t": "toggle",
+                  "id": "cal_NoBuildings",
+                  "label": "Remove Buildings",
+                  "def": false
                 }
               ]
             },

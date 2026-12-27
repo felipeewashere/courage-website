@@ -236,6 +236,8 @@
                     "Seal the Deal",
                     "Number One",
                     "The Honored One",
+                    "Bobby's Training",
+                    "D'Arby's Second Slot",
                     "Angelo's Daily Job"
                   ],
                   "multi": true,
@@ -369,7 +371,8 @@
                         "DIO",
                         "Money Transport Guards",
                         "The Manager (Wandering Trader)",
-                        "Weather Report"
+                        "Weather Report",
+                        "Mecha Clause"
                       ],
                       "multi": true,
                       "def": [
@@ -399,6 +402,75 @@
                           "suffix": "s"
                         }
                       ]
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Christmas",
+              "icon": "Snowflake",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "so_AutoChristmas",
+                  "label": "Auto Christmas",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "so_AutoChristmas",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "so_ChristmasPick",
+                      "label": "Farm",
+                      "values": [
+                        "Mecha Clause",
+                        "Santa's Presents",
+                        "Snowman Quest",
+                        "Blizzard Snowmen"
+                      ],
+                      "multi": true,
+                      "def": []
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "so_SantaItems",
+                      "label": "Buy From Santa",
+                      "values": [
+                        "Mysterious Arrow",
+                        "Lucky Arrow",
+                        "Part 3 Arrow",
+                        "Part 4 Arrow",
+                        "Part 5 Arrow",
+                        "Candy Cane Glasses",
+                        "Part 6 Arrow",
+                        "Bizarre Arrow",
+                        "Reindeer Antlers",
+                        "Festive Antlers",
+                        "Everfrost Antlers",
+                        "Holiday Punch",
+                        "Stand Out Elf Hat",
+                        "Christmas Bling",
+                        "Jolly Christmas Lights",
+                        "Gift Bag",
+                        "Wind Up Christmas Key",
+                        "Elf Top",
+                        "Elf Bottom",
+                        "Elf Hat",
+                        "Buff Bankey Ugly Sweater",
+                        "SquidyChristmasCakez Ugly Sweater",
+                        "Jellomas Ugly Sweater",
+                        "Candy Cane Hammer"
+                      ],
+                      "multi": true,
+                      "def": []
                     }
                   ]
                 },
@@ -798,7 +870,7 @@
                       "t": "toggle",
                       "id": "so_BeachBuy",
                       "label": "Buy Metal Detector",
-                      "def": true
+                      "def": false
                     }
                   ]
                 },
@@ -944,9 +1016,12 @@
                   "values": [
                     "Mysterious Arrow",
                     "Mysterious Arrow [Part 3]",
+                    "Mysterious Arrow [Part 4]",
                     "Mysterious Arrow [Part 5]",
+                    "Mysterious Arrow [Part 6]",
                     "Lucky Arrow",
-                    "Bizarre Arrow"
+                    "Bizarre Arrow",
+                    "Corpse Part"
                   ],
                   "multi": true,
                   "def": []
@@ -1037,7 +1112,7 @@
                       "t": "toggle",
                       "id": "so_GardenDaily",
                       "label": "Daily Garden Quest",
-                      "def": true
+                      "def": false
                     },
                     {
                       "t": "toggle",
@@ -1049,7 +1124,7 @@
                       "t": "toggle",
                       "id": "so_GardenJar",
                       "label": "Jar Before Selling",
-                      "def": true
+                      "def": false
                     }
                   ]
                 },
@@ -1141,6 +1216,250 @@
           "right": []
         },
         {
+          "name": "Steel Ball Run",
+          "left": [
+            {
+              "title": "Auto Steel Ball Run",
+              "icon": "Flag",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "so_AutoRace",
+                  "label": "Auto Steel Ball Run",
+                  "def": false
+                },
+                {
+                  "t": "button",
+                  "label": "Go To Steel Ball Run"
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Race Settings",
+              "icon": "Settings",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "dropdown",
+                  "id": "so_RaceVote",
+                  "label": "Vote For",
+                  "values": [
+                    "Classic",
+                    "All Stands",
+                    "Chaos",
+                    "Gun Stands",
+                    "Sub-Abilities"
+                  ],
+                  "def": "Classic"
+                },
+                {
+                  "t": "toggle",
+                  "id": "so_RaceFood",
+                  "label": "Buy Food And Water",
+                  "def": false
+                },
+                {
+                  "t": "toggle",
+                  "id": "so_RaceChests",
+                  "label": "Open Chests",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "so_RaceChests",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "so_RaceLoot",
+                      "label": "Items",
+                      "values": [
+                        "Dynamite",
+                        "Bucks",
+                        "Ice Water",
+                        "Grapes",
+                        "Peach",
+                        "Pineapple",
+                        "Watermelon",
+                        "Dragon Fruit",
+                        "Apple",
+                        "Tomato",
+                        "Cherry",
+                        "Lemon",
+                        "Banana",
+                        "Carrot",
+                        "Onion",
+                        "Potato",
+                        "Sourdough",
+                        "Cheese Wheel",
+                        "Chili Pepper",
+                        "Black Umbrella"
+                      ],
+                      "multi": true,
+                      "def": []
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "so_RaceDynamite",
+                      "label": "Open The Mine",
+                      "def": false
+                    }
+                  ]
+                },
+                {
+                  "t": "toggle",
+                  "id": "so_RaceCook",
+                  "label": "Cook Meals",
+                  "def": false
+                },
+                {
+                  "t": "dropdown",
+                  "id": "so_RaceKill",
+                  "label": "Kill",
+                  "values": [
+                    "Players",
+                    "Animals",
+                    "Bosses"
+                  ],
+                  "multi": true,
+                  "def": []
+                },
+                {
+                  "t": "toggle",
+                  "id": "so_RaceSkills",
+                  "label": "Use Abilities",
+                  "def": false
+                },
+                {
+                  "t": "toggle",
+                  "id": "so_RaceBounty",
+                  "label": "Auto Bounty",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "so_RaceBounty",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "so_RaceBounties",
+                      "label": "Bounties",
+                      "values": [
+                        "Boom Boom Family",
+                        "Mrs Robinson",
+                        "Oyecomova",
+                        "Diego Brando",
+                        "Dr. Ferdinand",
+                        "Player",
+                        "Ostriches",
+                        "Bear",
+                        "Deer",
+                        "Buffalo"
+                      ],
+                      "multi": true,
+                      "def": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "right": [
+            {
+              "title": "Auto Tusk",
+              "icon": "Sparkles",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "so_AutoTusk",
+                  "label": "Auto Tusk",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "so_AutoTusk",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "so_TuskAct",
+                      "label": "Act",
+                      "values": [
+                        "None",
+                        "Tusk Act 1",
+                        "Tusk Act 2",
+                        "Tusk Act 3",
+                        "Tusk Act 4"
+                      ],
+                      "def": "None"
+                    }
+                  ]
+                },
+                {
+                  "t": "toggle",
+                  "id": "so_CollectParts",
+                  "label": "Auto Collect Parts",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "so_CollectParts",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "so_RaceParts",
+                      "label": "Corpse Parts",
+                      "values": [
+                        "All",
+                        "Head",
+                        "Heart",
+                        "Ribcage",
+                        "Spine",
+                        "Pelvis",
+                        "Left Eye",
+                        "Right Eye",
+                        "Left Ear",
+                        "Right Ear",
+                        "Left Arm",
+                        "Right Arm",
+                        "Left Leg",
+                        "Right Leg"
+                      ],
+                      "multi": true,
+                      "def": []
+                    }
+                  ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Spin",
+              "icon": "Orbit",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "so_AutoSpin",
+                  "label": "Auto Spin",
+                  "def": false
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "name": "Settings",
           "left": [
             {
@@ -1151,7 +1470,7 @@
                 {
                   "t": "dropdown",
                   "id": "so_MovementMethod",
-                  "label": "Movement Method",
+                  "label": "Method",
                   "values": [
                     "Tween",
                     "Teleport"
@@ -1166,7 +1485,7 @@
                     {
                       "t": "dropdown",
                       "id": "so_TweenMethod",
-                      "label": "Tween Method",
+                      "label": "Tween Mode",
                       "values": [
                         "Normal",
                         "Safe"
@@ -1181,20 +1500,36 @@
                       "max": 300,
                       "def": 150,
                       "suffix": "studs/s"
+                    },
+                    {
+                      "t": "dep",
+                      "on": "so_TweenMethod",
+                      "equals": "Safe",
+                      "items": [
+                        {
+                          "t": "slider",
+                          "id": "so_TweenHeight",
+                          "label": "Fly Height",
+                          "min": -300,
+                          "max": 1000,
+                          "def": 150,
+                          "suffix": "studs"
+                        }
+                      ]
                     }
                   ]
                 }
               ]
             },
             {
-              "title": "Farm Position",
+              "title": "Farm Config",
               "icon": "Crosshair",
               "collapsed": true,
               "items": [
                 {
                   "t": "dropdown",
                   "id": "so_FarmPosition",
-                  "label": "Farm Method",
+                  "label": "Position",
                   "values": [
                     "Behind",
                     "Above",
@@ -1204,120 +1539,54 @@
                 },
                 {
                   "t": "slider",
-                  "id": "so_FarmDistance",
-                  "label": "Distance",
-                  "min": 2,
-                  "max": 12,
-                  "def": 7,
-                  "suffix": "studs"
-                }
-              ]
-            },
-            {
-              "title": "Back Off When Low",
-              "icon": "Heart",
-              "collapsed": true,
-              "items": [
-                {
-                  "t": "toggle",
-                  "id": "so_BackOff",
-                  "label": "Back Off When Low",
-                  "def": false
+                  "id": "so_OffsetX",
+                  "label": "Offset X",
+                  "min": -20,
+                  "max": 20,
+                  "def": 0,
+                  "dec": 1
                 },
                 {
-                  "t": "dep",
-                  "on": "so_BackOff",
-                  "items": [
-                    {
-                      "t": "slider",
-                      "id": "so_BackOffAt",
-                      "label": "Back Off At",
-                      "min": 5,
-                      "max": 80,
-                      "def": 30,
-                      "suffix": "%"
-                    },
-                    {
-                      "t": "slider",
-                      "id": "so_BackOffResume",
-                      "label": "Resume At",
-                      "min": 20,
-                      "max": 100,
-                      "def": 80,
-                      "suffix": "%"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "title": "Raid Invasion Guard",
-              "icon": "ShieldAlert",
-              "collapsed": true,
-              "items": [
-                {
-                  "t": "toggle",
-                  "id": "so_RaidInvadeGuard",
-                  "label": "Raid Invasion Guard",
-                  "def": false
+                  "t": "slider",
+                  "id": "so_OffsetY",
+                  "label": "Offset Y",
+                  "min": -20,
+                  "max": 20,
+                  "def": 0,
+                  "dec": 1
                 },
                 {
-                  "t": "dep",
-                  "on": "so_RaidInvadeGuard",
-                  "items": [
-                    {
-                      "t": "dropdown",
-                      "id": "so_RaidInvadeAction",
-                      "label": "When Invaded",
-                      "values": [
-                        "Leave",
-                        "Safe Spot"
-                      ],
-                      "def": "Safe Spot"
-                    }
-                  ]
+                  "t": "slider",
+                  "id": "so_OffsetZ",
+                  "label": "Offset Z",
+                  "min": -20,
+                  "max": 20,
+                  "def": 0,
+                  "dec": 1
                 }
               ]
             },
-            {
-              "title": "Priority",
-              "icon": "ListOrdered",
-              "collapsed": true,
-              "items": [
-                {
-                  "t": "dropdown",
-                  "id": "so_PriorityOrder",
-                  "label": "Order",
-                  "values": [
-                    "Auto Token Shop",
-                    "Auto Raid",
-                    "Auto Bosses",
-                    "Auto Collect",
-                    "Auto Snipe",
-                    "Auto Wandering Trader",
-                    "Auto Story",
-                    "Auto Bounty",
-                    "Auto Side Quests",
-                    "Auto Elimination",
-                    "Arrow Part Farm",
-                    "Auto Craft",
-                    "Auto Garden",
-                    "Auto Mobs",
-                    "Auto Hamon",
-                    "Auto Howler Cases"
-                  ],
-                  "multi": true,
-                  "def": []
-                }
-              ]
-            }
-          ],
-          "right": [
             {
               "title": "Combat",
               "icon": "Swords",
               "collapsed": true,
               "items": [
+                {
+                  "t": "dropdown",
+                  "id": "so_Target",
+                  "label": "Target",
+                  "values": [
+                    "Closest",
+                    "Lowest HP"
+                  ],
+                  "def": "Closest"
+                },
+                {
+                  "t": "toggle",
+                  "id": "so_SkipTaken",
+                  "label": "Skip Others' Fights",
+                  "def": false
+                },
                 {
                   "t": "toggle",
                   "id": "so_KillAura",
@@ -1327,8 +1596,8 @@
                 {
                   "t": "toggle",
                   "id": "so_FarmSkills",
-                  "label": "Use Skills",
-                  "def": true
+                  "label": "Auto Skills",
+                  "def": false
                 },
                 {
                   "t": "dep",
@@ -1348,15 +1617,9 @@
                 },
                 {
                   "t": "toggle",
-                  "id": "so_HamonCharge",
-                  "label": "Auto Charge Hamon",
-                  "def": false
-                },
-                {
-                  "t": "toggle",
                   "id": "so_FarmEX",
-                  "label": "Use EX Mode",
-                  "def": true
+                  "label": "Auto EX Mode",
+                  "def": false
                 },
                 {
                   "t": "dep",
@@ -1377,14 +1640,19 @@
                       "def": []
                     }
                   ]
-                }
-              ]
-            },
-            {
-              "title": "Throw Objects",
-              "icon": "Package",
-              "collapsed": true,
-              "items": [
+                },
+                {
+                  "t": "toggle",
+                  "id": "so_AutoSummon",
+                  "label": "Auto Summon",
+                  "def": false
+                },
+                {
+                  "t": "toggle",
+                  "id": "so_HamonCharge",
+                  "label": "Auto Charge Hamon",
+                  "def": false
+                },
                 {
                   "t": "toggle",
                   "id": "so_ThrowObjects",
@@ -1421,7 +1689,9 @@
                   ]
                 }
               ]
-            },
+            }
+          ],
+          "right": [
             {
               "title": "Projectile Redirect",
               "icon": "Crosshair",
@@ -1441,7 +1711,7 @@
                       "t": "toggle",
                       "id": "so_AimHead",
                       "label": "Aim At Head",
-                      "def": true
+                      "def": false
                     },
                     {
                       "t": "toggle",
@@ -1463,15 +1733,331 @@
               ]
             },
             {
-              "title": "Stand",
-              "icon": "Sparkles",
+              "title": "Safety",
+              "icon": "ShieldCheck",
               "collapsed": true,
               "items": [
                 {
+                  "t": "input",
+                  "id": "so_SafeSpot",
+                  "label": "Safe Spot",
+                  "def": "",
+                  "ph": "x, y, z"
+                },
+                {
+                  "t": "button",
+                  "label": "Set Safe Spot Here"
+                },
+                {
+                  "t": "button",
+                  "label": "Copy Position"
+                },
+                {
                   "t": "toggle",
-                  "id": "so_AutoSummon",
-                  "label": "Auto Summon",
+                  "id": "so_BackOff",
+                  "label": "Auto Retreat",
                   "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "so_BackOff",
+                  "items": [
+                    {
+                      "t": "slider",
+                      "id": "so_BackOffAt",
+                      "label": "Retreat Below",
+                      "min": 5,
+                      "max": 80,
+                      "def": 30,
+                      "suffix": "%"
+                    },
+                    {
+                      "t": "slider",
+                      "id": "so_BackOffResume",
+                      "label": "Return At",
+                      "min": 20,
+                      "max": 100,
+                      "def": 80,
+                      "suffix": "%"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "so_RetreatTo",
+                      "label": "Retreat Method",
+                      "values": [
+                        "Hover",
+                        "Safe Spot"
+                      ],
+                      "def": "Hover"
+                    },
+                    {
+                      "t": "dep",
+                      "on": "so_RetreatTo",
+                      "equals": "Hover",
+                      "items": [
+                        {
+                          "t": "slider",
+                          "id": "so_RetreatHeight",
+                          "label": "Hover Height",
+                          "min": 40,
+                          "max": 500,
+                          "def": 150,
+                          "suffix": "studs"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "so_RetreatHeal",
+                      "label": "Use Healing Items",
+                      "def": false
+                    }
+                  ]
+                },
+                {
+                  "t": "toggle",
+                  "id": "so_AutoRetreat",
+                  "label": "Avoid Players",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "so_AutoRetreat",
+                  "items": [
+                    {
+                      "t": "slider",
+                      "id": "so_NearbyRange",
+                      "label": "Player Range",
+                      "min": 10,
+                      "max": 500,
+                      "def": 60,
+                      "suffix": "studs"
+                    },
+                    {
+                      "t": "dropdown",
+                      "id": "so_RetreatMode",
+                      "label": "Action",
+                      "values": [
+                        "Pause",
+                        "Safe Spot",
+                        "Server Hop",
+                        "Leave Game"
+                      ],
+                      "def": "Pause"
+                    },
+                    {
+                      "t": "slider",
+                      "id": "so_AvoidAfter",
+                      "label": "After",
+                      "min": 0,
+                      "max": 300,
+                      "def": 10,
+                      "suffix": "s"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "so_AvoidFriends",
+                      "label": "Ignore Party & Friends",
+                      "def": false
+                    }
+                  ]
+                },
+                {
+                  "t": "toggle",
+                  "id": "so_LeaveAttacked",
+                  "label": "Leave When Attacked",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "so_LeaveAttacked",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "so_AttackedAction",
+                      "label": "Action",
+                      "values": [
+                        "Server Hop",
+                        "Safe Spot",
+                        "Leave Game"
+                      ],
+                      "def": "Server Hop"
+                    }
+                  ]
+                },
+                {
+                  "t": "toggle",
+                  "id": "so_RaidInvadeGuard",
+                  "label": "Raid Invasion Guard",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "so_RaidInvadeGuard",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "so_RaidInvadeAction",
+                      "label": "When Invaded",
+                      "values": [
+                        "Leave",
+                        "Safe Spot"
+                      ],
+                      "def": "Safe Spot"
+                    }
+                  ]
+                },
+                {
+                  "t": "toggle",
+                  "id": "so_KeepEmpty",
+                  "label": "Auto Empty Server",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "so_KeepEmpty",
+                  "items": [
+                    {
+                      "t": "slider",
+                      "id": "so_MaxPlayers",
+                      "label": "Max Players",
+                      "min": 1,
+                      "max": 25,
+                      "def": 5
+                    }
+                  ]
+                },
+                {
+                  "t": "toggle",
+                  "id": "so_Stuck",
+                  "label": "Stuck Timeout",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "so_Stuck",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "so_StuckAction",
+                      "label": "Action",
+                      "values": [
+                        "Server Hop",
+                        "Reset"
+                      ],
+                      "def": "Server Hop"
+                    },
+                    {
+                      "t": "slider",
+                      "id": "so_StuckAfter",
+                      "label": "Timeout",
+                      "min": 30,
+                      "max": 600,
+                      "def": 120,
+                      "suffix": "s"
+                    }
+                  ]
+                },
+                {
+                  "t": "toggle",
+                  "id": "so_StopLevel",
+                  "label": "Stop At Level",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "so_StopLevel",
+                  "items": [
+                    {
+                      "t": "slider",
+                      "id": "so_StopLevelAt",
+                      "label": "Level",
+                      "min": 2,
+                      "max": 100,
+                      "def": 100
+                    }
+                  ]
+                },
+                {
+                  "t": "toggle",
+                  "id": "so_KickTimer",
+                  "label": "Kick Timer",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "so_KickTimer",
+                  "items": [
+                    {
+                      "t": "slider",
+                      "id": "so_KickAfter",
+                      "label": "Leave After",
+                      "min": 5,
+                      "max": 600,
+                      "def": 60,
+                      "suffix": "min"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Priority",
+              "icon": "ListOrdered",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "dropdown",
+                  "id": "so_PriorityOrder",
+                  "label": "Order",
+                  "values": [
+                    "Auto Token Shop",
+                    "Auto Raid",
+                    "Auto Bosses",
+                    "Auto Christmas",
+                    "Auto Collect",
+                    "Auto Snipe",
+                    "Auto Wandering Trader",
+                    "Auto Story",
+                    "Auto Bounty",
+                    "Auto Side Quests",
+                    "Auto Elimination",
+                    "Arrow Part Farm",
+                    "Auto Craft",
+                    "Auto Garden",
+                    "Auto Mobs",
+                    "Auto Hamon",
+                    "Auto Howler Cases",
+                    "Auto Tusk"
+                  ],
+                  "multi": true,
+                  "def": []
+                },
+                {
+                  "t": "dropdown",
+                  "id": "so_FarmSwitch",
+                  "label": "Next Auto",
+                  "values": [
+                    "When Done",
+                    "After A Time"
+                  ],
+                  "def": "When Done"
+                },
+                {
+                  "t": "dep",
+                  "on": "so_FarmSwitch",
+                  "equals": "After A Time",
+                  "items": [
+                    {
+                      "t": "slider",
+                      "id": "so_FarmSwitchAfter",
+                      "label": "Time Each",
+                      "min": 1,
+                      "max": 120,
+                      "def": 15,
+                      "suffix": "min"
+                    }
+                  ]
                 }
               ]
             }
@@ -3136,6 +3722,10 @@
                         "Mysterious Arrow [Part 3]",
                         "Mysterious Arrow [Part 5]",
                         "Mysterious Rock",
+                        "Mecha Clause",
+                        "Santa Hubert",
+                        "Blizzard",
+                        "Christmas Eclipse",
                         "Turkey Overdrive",
                         "Over Heaven Turkey",
                         "Bizarre Turkey",
@@ -3218,7 +3808,10 @@
                         "Arrow Rolls",
                         "World Events",
                         "Arrow Spawns",
-                        "Turkey Boss"
+                        "Turkey Boss",
+                        "Race",
+                        "Level",
+                        "Kick"
                       ],
                       "multi": true,
                       "def": [
@@ -3503,66 +4096,6 @@
         {
           "name": "Server",
           "left": [
-            {
-              "title": "Safety",
-              "icon": "Shield",
-              "collapsed": true,
-              "items": [
-                {
-                  "t": "slider",
-                  "id": "so_NearbyRange",
-                  "label": "Range",
-                  "min": 10,
-                  "max": 300,
-                  "def": 60,
-                  "suffix": "studs"
-                },
-                {
-                  "t": "toggle",
-                  "id": "so_AutoRetreat",
-                  "label": "Auto Retreat",
-                  "def": false
-                },
-                {
-                  "t": "dep",
-                  "on": "so_AutoRetreat",
-                  "items": [
-                    {
-                      "t": "dropdown",
-                      "id": "so_RetreatMode",
-                      "label": "Retreat",
-                      "values": [
-                        "Fly Away",
-                        "Server Hop",
-                        "Leave Game"
-                      ],
-                      "def": "Fly Away"
-                    }
-                  ]
-                },
-                {
-                  "t": "toggle",
-                  "id": "so_KickTimer",
-                  "label": "Kick Timer",
-                  "def": false
-                },
-                {
-                  "t": "dep",
-                  "on": "so_KickTimer",
-                  "items": [
-                    {
-                      "t": "slider",
-                      "id": "so_KickAfter",
-                      "label": "Leave After",
-                      "min": 5,
-                      "max": 600,
-                      "def": 60,
-                      "suffix": "min"
-                    }
-                  ]
-                }
-              ]
-            },
             {
               "title": "Session",
               "icon": "ChartLine",

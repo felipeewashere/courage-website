@@ -166,14 +166,16 @@
                             "Side",
                             "Repeatable",
                             "Floor Travel",
-                            "Daily Contracts"
+                            "Daily Contracts",
+                            "Christmas"
                           ],
                           "multi": true,
                           "def": [
                             "Story",
                             "Side",
                             "Repeatable",
-                            "Floor Travel"
+                            "Floor Travel",
+                            "Christmas"
                           ]
                         },
                         {
@@ -209,12 +211,19 @@
                               "id": "ls_QuestClimb",
                               "label": "Climb Labyrinth",
                               "def": false
-                            },
+                            }
+                          ]
+                        },
+                        {
+                          "t": "dep",
+                          "on": "ls_QuestTypes",
+                          "equals": "Christmas",
+                          "items": [
                             {
                               "t": "toggle",
                               "id": "ls_QuestNicholas",
                               "label": "Fight Nicholas",
-                              "def": true
+                              "def": false
                             }
                           ]
                         }
@@ -238,7 +247,8 @@
                         "Side",
                         "Repeatable",
                         "Floor Travel",
-                        "Daily Contracts"
+                        "Daily Contracts",
+                        "Christmas"
                       ],
                       "def": "Story"
                     },
@@ -337,10 +347,50 @@
                       ]
                     },
                     {
+                      "t": "slider",
+                      "id": "ls_LevelAbove",
+                      "label": "Max Level Above",
+                      "min": 0,
+                      "max": 10,
+                      "def": 2,
+                      "suffix": "lv"
+                    },
+                    {
                       "t": "toggle",
                       "id": "ls_MobHats",
                       "label": "Santa Hats Only",
                       "def": false
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "ls_AutoTame",
+                      "label": "Auto Tame",
+                      "def": false
+                    },
+                    {
+                      "t": "dep",
+                      "on": "ls_AutoTame",
+                      "items": [
+                        {
+                          "t": "dropdown",
+                          "id": "ls_TamePick",
+                          "label": "Tame Mobs",
+                          "values": [
+                            "Any"
+                          ],
+                          "multi": true,
+                          "def": [
+                            "Any"
+                          ]
+                        },
+                        {
+                          "t": "input",
+                          "id": "ls_TameName",
+                          "label": "Name",
+                          "def": "",
+                          "ph": "Random"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -391,9 +441,39 @@
                         },
                         {
                           "t": "toggle",
+                          "id": "ls_BossDoorHop",
+                          "label": "Hop If Players At Door",
+                          "def": false
+                        },
+                        {
+                          "t": "toggle",
+                          "id": "ls_BossAlone",
+                          "label": "Leave If Players Near",
+                          "def": false
+                        },
+                        {
+                          "t": "toggle",
                           "id": "ls_BossLeave",
                           "label": "Leave After Kill",
                           "def": false
+                        },
+                        {
+                          "t": "toggle",
+                          "id": "ls_BossCorridor",
+                          "label": "Use Corridor Crystals",
+                          "def": false
+                        },
+                        {
+                          "t": "toggle",
+                          "id": "ls_BossPhaseOne",
+                          "label": "Leave At Phase 2",
+                          "def": false
+                        },
+                        {
+                          "t": "toggle",
+                          "id": "ls_BossPhaseLow",
+                          "label": "Leave If Low At Phase 2",
+                          "def": true
                         }
                       ]
                     },
@@ -472,6 +552,12 @@
                     },
                     {
                       "t": "toggle",
+                      "id": "ls_XmasStay",
+                      "label": "Stay At The Fir",
+                      "def": true
+                    },
+                    {
+                      "t": "toggle",
                       "id": "ls_XmasAntlers",
                       "label": "Lay Antlers",
                       "def": false
@@ -490,6 +576,12 @@
                       "max": 49,
                       "def": 25,
                       "suffix": "bells"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "ls_XmasPresents",
+                      "label": "Open Presents",
+                      "def": false
                     }
                   ]
                 },
@@ -581,7 +673,7 @@
                       "t": "toggle",
                       "id": "ls_ProfStayFloor",
                       "label": "Stay On This Floor",
-                      "def": true
+                      "def": false
                     },
                     {
                       "t": "slider",
@@ -644,17 +736,6 @@
                       "text": "Idle"
                     }
                   ]
-                },
-                {
-                  "name": "Materials",
-                  "items": [
-                    {
-                      "t": "toggle",
-                      "id": "ls_CraftFetch",
-                      "label": "Auto Farm Materials",
-                      "def": false
-                    }
-                  ]
                 }
               ]
             },
@@ -698,7 +779,7 @@
                       "id": "ls_FishSpotAt",
                       "label": "My Spot",
                       "def": "",
-                      "ph": "x, y, z"
+                      "ph": "x, y, z, facing"
                     },
                     {
                       "t": "button",
@@ -715,6 +796,21 @@
                       "def": false
                     },
                     {
+                      "t": "toggle",
+                      "id": "ls_FishRejoin",
+                      "label": "Rejoin",
+                      "def": false
+                    },
+                    {
+                      "t": "slider",
+                      "id": "ls_FishRejoinAfter",
+                      "label": "Rejoin After",
+                      "min": 5,
+                      "max": 180,
+                      "def": 30,
+                      "suffix": "min"
+                    },
+                    {
                       "t": "dropdown",
                       "id": "ls_FishRod",
                       "label": "Rod",
@@ -727,7 +823,7 @@
                       "t": "toggle",
                       "id": "ls_FishBuyRod",
                       "label": "Auto Get Rod",
-                      "def": true
+                      "def": false
                     }
                   ]
                 },
@@ -811,7 +907,7 @@
                       "t": "toggle",
                       "id": "ls_GearEquipBest",
                       "label": "Auto Equip Best",
-                      "def": true
+                      "def": false
                     },
                     {
                       "t": "button",
@@ -821,7 +917,7 @@
                       "t": "toggle",
                       "id": "ls_GearBuy",
                       "label": "Buy Upgrades",
-                      "def": true
+                      "def": false
                     },
                     {
                       "t": "slider",
@@ -851,6 +947,43 @@
                       "suffix": "crystals"
                     }
                   ]
+                },
+                {
+                  "t": "label",
+                  "text": "Idle"
+                }
+              ]
+            },
+            {
+              "title": "Auto Skill Tree",
+              "icon": "GitBranch",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "ls_AutoTree",
+                  "label": "Auto Skill Tree",
+                  "def": false
+                },
+                {
+                  "t": "dropdown",
+                  "id": "ls_TreeStyle",
+                  "label": "Style",
+                  "values": [
+                    "Damage",
+                    "Boss",
+                    "Survive",
+                    "Party"
+                  ],
+                  "def": "Damage"
+                },
+                {
+                  "t": "button",
+                  "label": "Preview Build"
+                },
+                {
+                  "t": "label",
+                  "text": "Preview Build shows what it would pick."
                 },
                 {
                   "t": "label",
@@ -1366,7 +1499,7 @@
                       "t": "toggle",
                       "id": "ls_MemoryLearn",
                       "label": "Learn New Memories",
-                      "def": true
+                      "def": false
                     }
                   ]
                 },
@@ -1407,7 +1540,7 @@
                   "t": "toggle",
                   "id": "ls_BossSaveHeals",
                   "label": "Save Potions For Boss",
-                  "def": true
+                  "def": false
                 },
                 {
                   "t": "label",
@@ -1449,13 +1582,46 @@
               "collapsed": true,
               "items": [
                 {
-                  "t": "slider",
-                  "id": "ls_MoveSpeed",
-                  "label": "Move Speed",
-                  "min": 16,
-                  "max": 25,
-                  "def": 25,
-                  "suffix": "studs/s"
+                  "t": "dropdown",
+                  "id": "ls_MoveMode",
+                  "label": "Mode",
+                  "values": [
+                    "Blatant",
+                    "Legit"
+                  ],
+                  "def": "Blatant"
+                },
+                {
+                  "t": "dep",
+                  "on": "ls_MoveMode",
+                  "equals": "Blatant",
+                  "items": [
+                    {
+                      "t": "slider",
+                      "id": "ls_MoveSpeed",
+                      "label": "Move Speed",
+                      "min": 16,
+                      "max": 25,
+                      "def": 25,
+                      "suffix": "studs/s"
+                    }
+                  ]
+                },
+                {
+                  "t": "dep",
+                  "on": "ls_MoveMode",
+                  "equals": "Legit",
+                  "items": [
+                    {
+                      "t": "slider",
+                      "id": "ls_LegitSpeed",
+                      "label": "Legit Speed",
+                      "min": 16,
+                      "max": 25,
+                      "def": 25,
+                      "suffix": "studs/s"
+                    }
+                  ]
                 }
               ]
             },
@@ -1495,9 +1661,15 @@
                     },
                     {
                       "t": "toggle",
+                      "id": "ls_SkillSmart",
+                      "label": "Smart Mode",
+                      "def": false
+                    },
+                    {
+                      "t": "toggle",
                       "id": "ls_AutoCrit",
                       "label": "Auto Critical",
-                      "def": true
+                      "def": false
                     },
                     {
                       "t": "label",
@@ -1515,7 +1687,7 @@
                   "t": "toggle",
                   "id": "ls_AvoidPacks",
                   "label": "Avoid Packs",
-                  "def": true
+                  "def": false
                 },
                 {
                   "t": "toggle",
@@ -1557,7 +1729,7 @@
                   "t": "toggle",
                   "id": "ls_BackOff",
                   "label": "Auto Retreat",
-                  "def": true
+                  "def": false
                 },
                 {
                   "t": "dep",
@@ -1598,7 +1770,7 @@
                   "t": "toggle",
                   "id": "ls_AvoidPlayers",
                   "label": "Avoid Players",
-                  "def": true
+                  "def": false
                 },
                 {
                   "t": "dep",
@@ -1612,7 +1784,8 @@
                         "Town",
                         "Safe Spot",
                         "Pause",
-                        "Server Hop"
+                        "Server Hop",
+                        "Leave"
                       ],
                       "def": "Town"
                     },
@@ -1624,6 +1797,39 @@
                       "max": 300,
                       "def": 100,
                       "suffix": "studs"
+                    },
+                    {
+                      "t": "input",
+                      "id": "ls_AvoidWhitelist",
+                      "label": "Whitelist",
+                      "def": "",
+                      "ph": "Alt1, Friend2"
+                    }
+                  ]
+                },
+                {
+                  "t": "toggle",
+                  "id": "ls_SwingNearPlayers",
+                  "label": "Swing Near Players",
+                  "def": false
+                },
+                {
+                  "t": "toggle",
+                  "id": "ls_StopLives",
+                  "label": "Stop At Lives",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "ls_StopLives",
+                  "items": [
+                    {
+                      "t": "slider",
+                      "id": "ls_StopLivesAt",
+                      "label": "Lives",
+                      "min": 1,
+                      "max": 3,
+                      "def": 2
                     }
                   ]
                 },
@@ -1704,6 +1910,7 @@
                   "label": "Order",
                   "values": [
                     "Auto Empty Server",
+                    "Auto Tame",
                     "Auto Recover Bag",
                     "Auto Snipe",
                     "Auto Christmas",
@@ -1871,38 +2078,8 @@
                           "suffix": "s"
                         },
                         {
-                          "t": "toggle",
-                          "id": "ls_ParryPlayers",
-                          "label": "Parry Players",
-                          "def": false
-                        },
-                        {
-                          "t": "toggle",
-                          "id": "ls_ParryFeint",
-                          "label": "Feint To Block",
-                          "def": true
-                        },
-                        {
-                          "t": "toggle",
-                          "id": "ls_ParryDodge",
-                          "label": "Dodge Unblockables",
-                          "def": true
-                        },
-                        {
-                          "t": "toggle",
-                          "id": "ls_ParryDodgeCancel",
-                          "label": "Dodge Cancel",
-                          "def": false
-                        },
-                        {
-                          "t": "slider",
-                          "id": "ls_ParryCancelAfter",
-                          "label": "Cancel After",
-                          "min": 0.05,
-                          "max": 0.22,
-                          "def": 0.12,
-                          "dec": 2,
-                          "suffix": "s"
+                          "t": "button",
+                          "label": "Reset Learned Timings"
                         },
                         {
                           "t": "slider",
@@ -1912,6 +2089,24 @@
                           "max": 100,
                           "def": 100,
                           "suffix": "%"
+                        },
+                        {
+                          "t": "toggle",
+                          "id": "ls_ParryDodge",
+                          "label": "Dodge",
+                          "def": false
+                        },
+                        {
+                          "t": "toggle",
+                          "id": "ls_ParryDodgeCancel",
+                          "label": "Dodge Cancel",
+                          "def": false
+                        },
+                        {
+                          "t": "toggle",
+                          "id": "ls_ParryPlayers",
+                          "label": "Parry Players",
+                          "def": false
                         },
                         {
                           "t": "dropdown",
@@ -1925,52 +2120,9 @@
                         },
                         {
                           "t": "toggle",
-                          "id": "ls_ParryFeintDodge",
-                          "label": "Dodge On Feint",
-                          "def": false
-                        },
-                        {
-                          "t": "dropdown",
-                          "id": "ls_ParryFeintMode",
-                          "label": "Feint Dodge",
-                          "values": [
-                            "Dodge Right Away",
-                            "Dodge Their Next Attack"
-                          ],
-                          "def": "Dodge Right Away"
-                        },
-                        {
-                          "t": "slider",
-                          "id": "ls_ParryFeintDelay",
-                          "label": "Feint Dodge Delay",
-                          "min": 0,
-                          "max": 0.5,
-                          "def": 0.1,
-                          "dec": 2,
-                          "suffix": "s"
-                        },
-                        {
-                          "t": "toggle",
                           "id": "ls_ParryHitbox",
                           "label": "Hitbox Visualization",
                           "def": false
-                        },
-                        {
-                          "t": "slider",
-                          "id": "ls_ParryMaxBoxes",
-                          "label": "Max Hitboxes",
-                          "min": 1,
-                          "max": 40,
-                          "def": 8
-                        },
-                        {
-                          "t": "slider",
-                          "id": "ls_ParryHitboxAlpha",
-                          "label": "Hitbox Transparency",
-                          "min": 0,
-                          "max": 0.95,
-                          "def": 0.6,
-                          "dec": 2
                         }
                       ]
                     },
@@ -2047,6 +2199,64 @@
                   ]
                 }
               ]
+            },
+            {
+              "title": "Aimbot",
+              "icon": "Crosshair",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "ls_Aimbot",
+                  "label": "Aimbot",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "ls_Aimbot",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "ls_AimTargets",
+                      "label": "Targets",
+                      "values": [
+                        "Players",
+                        "Enemies"
+                      ],
+                      "multi": true,
+                      "def": [
+                        "Players"
+                      ]
+                    },
+                    {
+                      "t": "slider",
+                      "id": "ls_AimRange",
+                      "label": "Target Range",
+                      "min": 10,
+                      "max": 200,
+                      "def": 60,
+                      "suffix": "studs"
+                    },
+                    {
+                      "t": "slider",
+                      "id": "ls_AimFov",
+                      "label": "FOV Size",
+                      "min": 20,
+                      "max": 1000,
+                      "def": 250,
+                      "suffix": "px"
+                    },
+                    {
+                      "t": "slider",
+                      "id": "ls_AimSpeed",
+                      "label": "Aim Speed",
+                      "min": 1,
+                      "max": 100,
+                      "def": 40
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -2110,12 +2320,6 @@
               "t": "toggle",
               "id": "ls_NoStun",
               "label": "No Stun",
-              "def": false
-            },
-            {
-              "t": "toggle",
-              "id": "ls_NoFog",
-              "label": "No Fog",
               "def": false
             },
             {
@@ -2200,6 +2404,12 @@
                       "id": "Players_ShowMe",
                       "label": "Include My Character",
                       "def": false
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Players_Karma",
+                      "label": "Red / Green Player",
+                      "def": true
                     },
                     {
                       "t": "dropdown",
@@ -2359,6 +2569,12 @@
                   "on": "Bosses_Enable",
                   "items": [
                     {
+                      "t": "toggle",
+                      "id": "Bosses_Hats",
+                      "label": "Santa Hats Only",
+                      "def": false
+                    },
+                    {
                       "t": "dropdown",
                       "id": "Bosses_Show",
                       "label": "Show",
@@ -2502,48 +2718,58 @@
               ]
             },
             {
-              "title": "Death Bags",
-              "icon": "Package",
+              "title": "Christmas NPCs",
+              "icon": "Users",
               "collapsed": true,
               "items": [
                 {
                   "t": "toggle",
-                  "id": "Bags_Enable",
-                  "label": "Enable Death Bag ESP",
+                  "id": "XmasNpcs_Enable",
+                  "label": "Enable Christmas NPC ESP",
                   "def": false
                 },
                 {
                   "t": "dep",
-                  "on": "Bags_Enable",
+                  "on": "XmasNpcs_Enable",
                   "items": [
                     {
+                      "t": "dropdown",
+                      "id": "XmasNpcs_Show",
+                      "label": "Show",
+                      "values": [
+                        "Loaded in game"
+                      ],
+                      "multi": true,
+                      "def": []
+                    },
+                    {
                       "t": "toggle",
-                      "id": "Bags_Name",
+                      "id": "XmasNpcs_Name",
                       "label": "Name",
                       "def": true,
                       "color": "#ffffff"
                     },
                     {
                       "t": "toggle",
-                      "id": "Bags_Info",
+                      "id": "XmasNpcs_Info",
                       "label": "Details",
                       "def": false,
                       "color": "#dcdcdc"
                     },
                     {
                       "t": "toggle",
-                      "id": "Bags_Distance",
+                      "id": "XmasNpcs_Distance",
                       "label": "Distance",
                       "def": true,
                       "color": "#ffffff"
                     },
                     {
                       "t": "dep",
-                      "on": "Bags_Distance",
+                      "on": "XmasNpcs_Distance",
                       "items": [
                         {
                           "t": "slider",
-                          "id": "Bags_MaxDistance",
+                          "id": "XmasNpcs_MaxDistance",
                           "label": "Max Distance",
                           "min": 50,
                           "max": 10000,
@@ -2554,17 +2780,17 @@
                     },
                     {
                       "t": "toggle",
-                      "id": "Bags_Tracer",
+                      "id": "XmasNpcs_Tracer",
                       "label": "Tracer",
                       "def": false,
-                      "color": "#ffd250"
+                      "color": "#78c8ff"
                     },
                     {
                       "t": "toggle",
-                      "id": "Bags_Arrow",
+                      "id": "XmasNpcs_Arrow",
                       "label": "Off-Screen Arrow",
                       "def": false,
-                      "color": "#ffd250"
+                      "color": "#78c8ff"
                     }
                   ]
                 }
@@ -2645,6 +2871,12 @@
                   "t": "dep",
                   "on": "Mobs_Enable",
                   "items": [
+                    {
+                      "t": "toggle",
+                      "id": "Mobs_Hats",
+                      "label": "Santa Hats Only",
+                      "def": false
+                    },
                     {
                       "t": "dropdown",
                       "id": "Mobs_Show",
@@ -2866,6 +3098,75 @@
                   ]
                 }
               ]
+            },
+            {
+              "title": "Death Bags",
+              "icon": "Package",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "Bags_Enable",
+                  "label": "Enable Death Bag ESP",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "Bags_Enable",
+                  "items": [
+                    {
+                      "t": "toggle",
+                      "id": "Bags_Name",
+                      "label": "Name",
+                      "def": true,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Bags_Info",
+                      "label": "Details",
+                      "def": false,
+                      "color": "#dcdcdc"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Bags_Distance",
+                      "label": "Distance",
+                      "def": true,
+                      "color": "#ffffff"
+                    },
+                    {
+                      "t": "dep",
+                      "on": "Bags_Distance",
+                      "items": [
+                        {
+                          "t": "slider",
+                          "id": "Bags_MaxDistance",
+                          "label": "Max Distance",
+                          "min": 50,
+                          "max": 10000,
+                          "def": 5000,
+                          "suffix": "studs"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Bags_Tracer",
+                      "label": "Tracer",
+                      "def": false,
+                      "color": "#ffd250"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "Bags_Arrow",
+                      "label": "Off-Screen Arrow",
+                      "def": false,
+                      "color": "#ffd250"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -2877,12 +3178,6 @@
               "icon": "Focus",
               "collapsed": true,
               "items": [
-                {
-                  "t": "toggle",
-                  "id": "InfiniteCamera",
-                  "label": "Infinite Zoom",
-                  "def": false
-                },
                 {
                   "t": "toggle",
                   "id": "CAM_ThirdPerson",
@@ -3405,6 +3700,83 @@
                   "t": "toggle",
                   "id": "ls_AutoPlay",
                   "label": "Auto Play",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "ls_AutoPlay",
+                  "items": [
+                    {
+                      "t": "dropdown",
+                      "id": "ls_PlaySlot",
+                      "label": "Slot",
+                      "values": [
+                        "A",
+                        "B",
+                        "C",
+                        "D",
+                        "E",
+                        "F",
+                        "G",
+                        "H",
+                        "I",
+                        "J"
+                      ],
+                      "def": "A"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "ls_PlayCreate",
+                      "label": "Create Character",
+                      "def": false
+                    },
+                    {
+                      "t": "dep",
+                      "on": "ls_PlayCreate",
+                      "items": [
+                        {
+                          "t": "dropdown",
+                          "id": "ls_PlayTrait",
+                          "label": "Genetic Trait",
+                          "values": [
+                            "Loaded in game"
+                          ],
+                          "def": "Loaded in game"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Webhook",
+              "icon": "Bell",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "input",
+                  "id": "ls_WebhookUrl",
+                  "label": "Discord Webhook URL",
+                  "def": "",
+                  "ph": "https://discord.com/api/webhooks/..."
+                },
+                {
+                  "t": "toggle",
+                  "id": "ls_WebhookBoss",
+                  "label": "Boss Kills",
+                  "def": false
+                },
+                {
+                  "t": "toggle",
+                  "id": "ls_WebhookMini",
+                  "label": "Miniboss Kills",
+                  "def": false
+                },
+                {
+                  "t": "toggle",
+                  "id": "ls_WebhookDeath",
+                  "label": "Deaths",
                   "def": false
                 }
               ]

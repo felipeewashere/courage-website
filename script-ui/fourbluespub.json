@@ -90,6 +90,18 @@
                 },
                 {
                   "t": "label",
+                  "text": "+ Move Logger: teach the auto parry new moves"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Auto Record: measures moves and adds them itself"
+                },
+                {
+                  "t": "label",
+                  "text": "+ Target Card with Posture and Will"
+                },
+                {
+                  "t": "label",
                   "text": "+ Auto collect devil fruits (sweeps every island)"
                 },
                 {
@@ -314,6 +326,12 @@
                   "id": "fb_ChestCaches",
                   "label": "Hidden Caches",
                   "def": true
+                },
+                {
+                  "t": "toggle",
+                  "id": "fb_ChestGather",
+                  "label": "Seasonings And Beach Finds",
+                  "def": false
                 },
                 {
                   "t": "toggle",
@@ -557,7 +575,7 @@
                 {
                   "t": "toggle",
                   "id": "fb_FarmQuest",
-                  "label": "Auto Quest: Test Your Mettle",
+                  "label": "Auto Quest: Captain Rocxerre",
                   "def": false
                 },
                 {
@@ -606,6 +624,12 @@
                 },
                 {
                   "t": "toggle",
+                  "id": "fb_MissionCrew",
+                  "label": "Fight Enemy Crews",
+                  "def": true
+                },
+                {
+                  "t": "toggle",
                   "id": "fb_MissionRequeue",
                   "label": "Re-queue When Done",
                   "def": true
@@ -618,6 +642,10 @@
                   "max": 200,
                   "def": 90,
                   "suffix": "studs"
+                },
+                {
+                  "t": "button",
+                  "label": "Leave Mission"
                 },
                 {
                   "t": "label",
@@ -1641,6 +1669,90 @@
               ]
             }
           ]
+        },
+        {
+          "name": "Move Logger",
+          "left": [
+            {
+              "title": "Move Logger",
+              "icon": "ScrollText",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "label",
+                  "text": "Teach the auto parry new moves: fight or watch a fight, click the attack, save. No animation? Use the Effects or Sounds page."
+                },
+                {
+                  "t": "toggle",
+                  "id": "dev_Logger",
+                  "label": "Open Move Logger",
+                  "def": false,
+                  "key": "None"
+                },
+                {
+                  "t": "slider",
+                  "id": "dev_LogRange",
+                  "label": "Range",
+                  "min": 10,
+                  "max": 200,
+                  "def": 60,
+                  "suffix": "studs"
+                },
+                {
+                  "t": "button",
+                  "label": "Show Tutorial"
+                },
+                {
+                  "t": "button",
+                  "label": "Reset All To Built-in"
+                }
+              ]
+            }
+          ],
+          "right": [
+            {
+              "title": "Auto Record",
+              "icon": "CircleDot",
+              "collapsed": true,
+              "items": [
+                {
+                  "t": "toggle",
+                  "id": "dev_AutoRecord",
+                  "label": "Auto Record",
+                  "def": false
+                },
+                {
+                  "t": "dep",
+                  "on": "dev_AutoRecord",
+                  "items": [
+                    {
+                      "t": "slider",
+                      "id": "dev_RecMinHits",
+                      "label": "Hits Before Adding",
+                      "min": 2,
+                      "max": 10,
+                      "def": 3
+                    },
+                    {
+                      "t": "slider",
+                      "id": "dev_RecSpread",
+                      "label": "Max Difference",
+                      "min": 20,
+                      "max": 400,
+                      "def": 120,
+                      "suffix": "ms"
+                    },
+                    {
+                      "t": "toggle",
+                      "id": "dev_RecNotify",
+                      "label": "Notify New Moves",
+                      "def": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1648,25 +1760,6 @@
       "name": "Main",
       "icon": "LayoutGrid",
       "left": [
-        {
-          "title": "Character",
-          "icon": "User",
-          "collapsed": true,
-          "items": [
-            {
-              "t": "label",
-              "text": "Stats are hidden."
-            },
-            {
-              "t": "button",
-              "label": "Show Stats"
-            },
-            {
-              "t": "button",
-              "label": "Copy All"
-            }
-          ]
-        },
         {
           "title": "Misc",
           "icon": "Puzzle",
@@ -3581,7 +3674,7 @@
           ]
         },
         {
-          "title": "Dev Menu",
+          "title": "Session",
           "icon": "Menu",
           "items": [
             {
